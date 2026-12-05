@@ -36,7 +36,7 @@ h2{text-wrap:balance;font-weight:400;font-size:clamp(32px,3.2vw,46px);line-heigh
 .top{position:absolute;inset:0 0 auto;z-index:20;display:flex;align-items:center;gap:32px;padding:18px var(--pad)}
 .logo img{height:64px;width:auto;filter:drop-shadow(0 2px 6px rgba(0,0,0,.35))}
 .nav{display:flex;gap:26px;margin-left:auto}
-.nav a{color:#fff;font-weight:500;font-size:15px;padding:6px 0;border-bottom:1.5px solid transparent;transition:border-color .2s}
+.nav a{white-space:nowrap;color:#fff;font-weight:500;font-size:15px;padding:6px 0;border-bottom:1.5px solid transparent;transition:border-color .2s}
 .nav a:hover{border-color:#fff}
 .top-cta{display:flex;gap:10px}
 .burger{display:none;width:48px;height:48px;border-radius:6px;background:rgba(17,35,55,.55);place-items:center;align-content:center;gap:6px}
@@ -180,7 +180,8 @@ h2{text-wrap:balance;font-weight:400;font-size:clamp(32px,3.2vw,46px);line-heigh
 .float.on{opacity:1;transform:none;pointer-events:auto}
 .mbar{display:none}
 
-@media (max-width:1100px){
+@media (max-width:1320px){.nav{gap:20px}.top{gap:24px}}
+@media (max-width:1180px){
  .nav,.top-cta{display:none}.burger{display:grid;margin-left:auto}
  .proof{position:static;text-align:left;margin-top:28px}
  .hero{justify-content:flex-end;gap:10px}
