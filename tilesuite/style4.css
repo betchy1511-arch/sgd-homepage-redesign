@@ -70,6 +70,7 @@ h2{text-wrap:balance;font-weight:400;font-size:clamp(32px,3.2vw,46px);line-heigh
 .intro{display:grid;grid-template-columns:5fr 7fr;gap:40px;padding-top:clamp(80px,9vw,140px);padding-bottom:clamp(80px,9vw,140px)}
 .side{display:flex;flex-direction:column;align-items:flex-start;gap:28px}
 .intro .side{justify-content:flex-start;align-self:start;position:sticky;top:32px;gap:22px}
+.services .side,.faq .side{align-self:start;position:sticky;top:32px}
 .intro-img{width:100%;max-width:460px;aspect-ratio:4/3;object-fit:cover;border-radius:4px}
 .big p{font-size:clamp(23px,2.15vw,31px);line-height:1.3;letter-spacing:-.01em;margin-bottom:.9em;max-width:30ch}
 .big em{font-style:normal;color:var(--blue);font-weight:500}
@@ -197,7 +198,7 @@ h2{text-wrap:balance;font-weight:400;font-size:clamp(32px,3.2vw,46px);line-heigh
  .hero .row .btn{flex:1 1 100%;justify-content:space-between}
  .hero .row .btn.call{justify-content:center}
  .mark{margin-top:36px;flex-direction:column}
- .intro .side{position:static}
+ .intro .side,.services .side,.faq .side{position:static}
  .intro,.services,.faq,.c-in,.fin,.reviews,.grid,.rv-two,.foot .wrap:first-child{grid-template-columns:1fr}
  .grid .ba:nth-child(n){grid-column:auto;grid-row:auto}
  .flip img{height:auto;aspect-ratio:3/2}
