@@ -2,7 +2,7 @@
 <meta name="robots" content="noindex,nofollow">
 <title>SGD Homepage Redesign Mockup</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@200;300;400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@200;300;400;500;600&family=Playfair+Display:wght@400&display=swap" rel="stylesheet">
 <style>/* VOICE: yucca.co.za's quiet, airy showroom voice, applied to a local garage door company.
    IDEA: the garage door is the product, presented the way Yucca presents packaging.
    PICTURE: SGD's own finished doors: full-bleed hero, floating door over moving words, frosted cards on a photo.
@@ -163,7 +163,7 @@ p{margin:0}
 .acc summary{list-style:none;display:flex;justify-content:space-between;gap:20px;padding:18px 0;cursor:pointer;font-size:clamp(17px,1.5vw,20px)}
 .acc summary::-webkit-details-marker{display:none}
 .acc summary span{font-size:24px;line-height:1;font-weight:400}
-.acc details[open] summary span{transform:rotate(45deg)}
+
 .acc details p{padding:0 40px 20px 0;color:#3b3b38}
 
 /* footer */
@@ -255,6 +255,112 @@ html:not(.js-motion) .hero-copy{top:0;bottom:auto;height:100svh;min-height:620px
 .navy :focus-visible,.hd.over :focus-visible,.hero-copy :focus-visible{outline-color:#fff}
 .logo{display:block;position:relative}.lg-w{position:absolute;left:0;top:0;opacity:0}.hd.over .lg-w{opacity:1}.hd.over .lg-d{opacity:0}
 .rw h3 .av{width:44px;height:44px;border-radius:50%;flex:none}
+
+/* ===== v3: hero door chapters ===== */
+.door .layer{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%;opacity:0;will-change:transform,opacity}
+.door .layer[data-i="0"]{opacity:1}
+.chap{position:absolute;left:24px;right:24px;bottom:0;opacity:0;visibility:hidden;transform:translateY(24px);transition:opacity .5s ease-out,transform .6s ease-out,visibility .5s}
+.chap.on{opacity:1;visibility:visible;transform:none}
+.chap[data-i="0"]{position:relative;left:0;right:0}
+.hero-copy{bottom:clamp(40px,8vh,90px)}
+.chap h2{font-size:clamp(34px,4.2vw,60px);font-weight:300;line-height:1.08;color:#fff;max-width:13em;text-shadow:0 2px 18px rgba(0,0,0,.35)}
+.chap-t{font-size:18px;line-height:1.5;max-width:34em;margin:16px 0 24px;color:#fff;text-shadow:0 1px 10px rgba(0,0,0,.5)}
+.hrail{position:absolute;right:28px;top:50%;transform:translateY(-50%);z-index:4;display:flex;flex-direction:column;align-items:center;gap:10px;color:#fff;font-size:12px;letter-spacing:.06em;text-shadow:0 1px 6px rgba(0,0,0,.5)}
+.hrl{display:flex;flex-direction:column;gap:8px;padding:6px 0}
+.hrl i{display:block;width:2px;height:26px;background:rgba(255,255,255,.35);transition:background-color .3s ease-out,height .3s ease-out}
+.hrl i.on{background:#fff;height:40px}
+html:not(.js-motion) .chap:not([data-i="0"]),html:not(.js-motion) .hrail{display:none}
+
+/* ===== v3: reviews ===== */
+.revs{background:var(--pale);padding:clamp(72px,9vw,120px) 0}
+.revs-in{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(28px,5vw,72px);align-items:start}
+.score{position:sticky;top:110px}
+.score-box{background:var(--deep);color:#fff;border-radius:14px;padding:clamp(28px,3vw,44px)}
+.big{font-size:clamp(64px,8vw,120px);font-weight:200;line-height:.95;letter-spacing:-.04em}
+.stars5{color:#F2B33D;font-size:26px;letter-spacing:4px;margin:10px 0 4px}
+.stars5.sm{font-size:18px;letter-spacing:3px;margin:0 0 14px}
+.score-l{font-size:18px;opacity:.85;margin-bottom:28px}
+.score-box h2{font-size:clamp(26px,2.4vw,34px);line-height:1.15;margin-bottom:24px;color:#fff}
+.rcards{display:grid;gap:16px}
+.rc{margin:0;background:var(--cream);border-radius:14px;padding:clamp(24px,2.6vw,36px);box-shadow:0 1px 2px rgba(29,29,27,.05),0 14px 34px rgba(29,29,27,.06)}
+.rc:nth-child(2){margin-left:clamp(0px,5vw,64px)}
+.rc blockquote{margin:0;position:relative}
+.rc blockquote p{font-size:clamp(17px,1.4vw,20px);line-height:1.5;font-weight:300}
+.rc figcaption{display:flex;align-items:center;gap:12px;margin-top:20px;font-weight:500}
+.rc .av{width:44px;height:44px;border-radius:50%}
+
+/* ===== v3: services ===== */
+.svc{background:var(--deep);color:#fff;padding:clamp(72px,9vw,120px) 0}
+.svc-h{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:clamp(28px,4vw,48px)}
+.svc h2{font-size:clamp(32px,3.7vw,53px);line-height:1.1;color:#fff}
+.seg{display:inline-flex;padding:4px;border-radius:999px;background:rgba(255,255,255,.1)}
+.seg button{min-height:42px;padding:0 22px;border:0;border-radius:999px;background:transparent;color:#fff;font-family:inherit;font-size:15px;cursor:pointer;transition:background-color .2s ease-out,color .2s ease-out}
+.seg button[aria-selected=true]{background:var(--cream);color:var(--ink)}
+.seg button:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.svc-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+.svc-lists ul{list-style:none;margin:0;padding:0;border-top:1px solid rgba(255,255,255,.18)}
+.svc-lists li a{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:16px 4px;border-bottom:1px solid rgba(255,255,255,.18);text-decoration:none;font-size:clamp(19px,1.7vw,24px);font-weight:300;transition:padding-left .25s ease-out,background-color .25s ease-out}
+.svc-lists li a:hover,.svc-lists li a:focus-visible,.svc-lists li a.on{padding-left:16px;background:rgba(255,255,255,.06)}
+.go{font-weight:500;font-size:13px;border:1px solid rgba(255,255,255,.55);border-radius:4px;padding:6px 10px;opacity:.75;transition:opacity .2s ease-out,background-color .2s ease-out}
+.svc-lists li a:hover .go,.svc-lists li a.on .go{opacity:1;background:var(--cream);color:var(--ink);border-color:var(--cream)}
+.svc-pic{position:sticky;top:110px;border-radius:14px;overflow:hidden;background:#25304A}
+.svc-pic img{width:100%;aspect-ratio:4/3.2;object-fit:cover;transition:opacity .3s ease-out}
+.svc-note{padding:22px 24px;font-size:16px;line-height:1.5;color:#dde3ef}
+.svc :focus-visible{outline-color:#fff}
+
+/* ===== v3: FAQ ===== */
+.faq{background:var(--cream);border-top:0;padding:clamp(72px,9vw,120px) 0}
+.faq-in{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(28px,5vw,72px);align-items:start}
+.help{position:sticky;top:110px}
+.help-box{border-radius:14px;overflow:hidden;background:var(--sand)}
+.help-box img{width:100%;aspect-ratio:16/9;object-fit:cover}
+.help-t{padding:clamp(24px,2.6vw,36px)}
+.faq .help-t h2{font-size:clamp(28px,2.6vw,38px);max-width:none;line-height:1.12;margin-bottom:12px}
+.help-t p{margin-bottom:22px;color:#3b3b38}
+.faq .acc{display:grid;gap:10px}
+.faq .acc details{border:0;background:var(--pale);border-radius:12px;transition:background-color .25s ease-out,box-shadow .25s ease-out}
+.faq .acc details:last-child{border:0}
+.faq .acc details[open]{background:#fff;box-shadow:0 1px 2px rgba(29,29,27,.05),0 14px 30px rgba(29,29,27,.07)}
+.faq .acc summary{padding:20px 22px;align-items:center}
+.faq .acc .q{font-size:clamp(17px,1.4vw,19px)}
+.pm{position:relative;flex:none;width:30px;height:30px;border-radius:50%;background:var(--sand);transition:background-color .2s ease-out,transform .3s ease-out}
+.pm::before,.pm::after{content:"";position:absolute;left:50%;top:50%;width:12px;height:1.5px;background:var(--ink);transform:translate(-50%,-50%)}
+.pm::after{transform:translate(-50%,-50%) rotate(90deg);transition:transform .3s ease-out}
+details[open] .pm{background:var(--ink)}
+details[open] .pm::before,details[open] .pm::after{background:#fff}
+details[open] .pm::after{transform:translate(-50%,-50%) rotate(0)}
+.faq .acc .a p{padding:0 22px 22px;margin:0;color:#3b3b38;line-height:1.6}
+
+/* ===== v3: Oka-style band (huge serif ticker over a door that keeps changing) ===== */
+.oka{background:#fff;text-align:center;padding:clamp(48px,7vw,100px) 0 clamp(64px,8vw,110px);overflow:hidden}
+.oka-stage{position:relative;height:clamp(300px,40vw,560px);display:grid;place-items:center}
+.oka-media{position:relative;width:min(46vw,620px);aspect-ratio:800/430}
+.od{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;border-radius:4px;box-shadow:0 30px 50px -24px rgba(29,29,27,.45)}
+.od.on{opacity:1}
+.oka-tick{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);overflow:hidden;white-space:nowrap;pointer-events:none}
+.oka-trk{display:inline-flex;align-items:center;width:max-content;animation:okat 38s linear infinite}
+.oka-trk span{font:400 clamp(64px,11.5vw,166px)/1 "Playfair Display",Georgia,serif;text-transform:uppercase;letter-spacing:-.02em;color:#2a2a28;padding:0 .18em}
+.oka-trk i{display:inline-block;width:clamp(50px,7vw,110px);height:clamp(3px,.35vw,5px);background:#2a2a28;margin:0 .3em}
+@keyframes okat{to{transform:translateX(-50%)}}
+.oka-t{max-width:36em;margin:clamp(24px,3vw,40px) auto 26px;padding:0 24px;font-size:18px;line-height:1.5}
+
+/* slim footer */
+.ft{background:var(--sand);padding:22px 0 26px}
+.ft-bar{margin-top:0}
+.ft-mark img{height:44px;width:auto}
+.ft-links{flex-wrap:wrap}
+
+@media (max-width:860px){
+ .revs-in,.svc-grid,.faq-in{grid-template-columns:1fr}
+ .score,.help,.svc-pic{position:static}
+ .rc:nth-child(2){margin-left:0}
+ .svc-pic{display:none}
+ .hrail{right:12px}
+ .chap h2{font-size:clamp(30px,8vw,40px)}
+ .oka-media{width:72vw}
+ .ft-bar{flex-direction:column;align-items:flex-start}
+}
+@media (prefers-reduced-motion:reduce){.oka-trk{animation:none}.chap,.svc-lists li a,.pm,.pm::after{transition:none}}
 </style></head><body>
 
 <div class="bar" id="bar"><p><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8.5" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M10 5.5v5.5M10 13.5v.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><span>Our call line is open 24/7. Repair visits are scheduled 8 am to 5 pm, Monday to Friday.</span></p><button id="barx" aria-label="Close this notice"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 2l12 12M14 2 2 14" stroke="currentColor" stroke-width="1.5"/></svg></button></div>
@@ -267,12 +373,13 @@ html:not(.js-motion) .hero-copy{top:0;bottom:auto;height:100svh;min-height:620px
 <main>
 <section class="hero" id="top">
  <div class="hero-pin">
-  <div class="door"><img class="bg" src="img/hero-after.jpg" alt="" width="1000" height="557" fetchpriority="high"><span class="door-shade"></span></div>
+  <div class="door"><img class="layer" data-i="0" src="img/hero-after.jpg" alt="" width="843" height="557" fetchpriority="high"><img class="layer" data-i="1" src="img/After-1-1-843x557.jpg" alt="" width="843" height="557" loading="lazy"><img class="layer" data-i="2" src="img/After-3-843x557.jpg" alt="" width="843" height="557" loading="lazy"><img class="layer" data-i="3" src="img/After-2-843x557.jpg" alt="" width="843" height="557" loading="lazy"><img class="layer" data-i="4" src="img/After-9-1-843x557.jpg" alt="" width="843" height="557" loading="lazy"><span class="door-shade"></span></div>
   <div class="in hero-copy">
-   <p class="kicker">Peace of Mind Every Time!</p>
-   <h1>Garage Door Repair in Parker &amp; the Denver Metro, From a Veteran-Owned Company</h1>
-   <div class="hero-act"><a class="btn red big" href="https://www.selectgaragedoorservice.com/?spdirect=uu9p8si3no">Schedule a Service</a><a class="btn ghost big" href="tel:7203392442">Call (720) 339-2442</a></div>
-   <p class="cue" aria-hidden="true">Scroll to open the door</p>
+   <div class="chap on" data-i="0"><p class="kicker">Peace of Mind Every Time!</p>
+    <h1>Garage Door Repair in Parker &amp; the Denver Metro, From a Veteran-Owned Company</h1>
+    <div class="hero-act"><a class="btn red big" href="https://www.selectgaragedoorservice.com/?spdirect=uu9p8si3no">Schedule a Service</a><a class="btn ghost big" href="tel:7203392442">Call (720) 339-2442</a></div>
+    <p class="cue" aria-hidden="true">Scroll to see more doors</p></div>
+   <div class="chap" data-i="1"><p class="kicker">Residential</p><h2>Garage Door Spring Repair</h2><p class="chap-t">Whether you’re dealing with a broken spring or an opener that won’t respond, we’re here to fix it.</p><a class="btn ghost" href="https://www.selectgaragedoorservice.com/residential/garage-door-spring-repair/">View spring repair</a></div><div class="chap" data-i="2"><p class="kicker">Installation</p><h2>Garage Door Installation</h2><p class="chap-t">We install a variety of garage doors including traditional, modern, insulated, and custom designs.</p><a class="btn ghost" href="https://www.selectgaragedoorservice.com/residential/garage-door-installation/">View installation</a></div><div class="chap" data-i="3"><p class="kicker">Designer &amp; Styles</p><h2>Garage Door Designer &amp; Styles</h2><p class="chap-t">Select Garage Doors can help you choose the best option based on your style, budget, and functionality needs.</p><a class="btn ghost" href="https://www.selectgaragedoorservice.com/residential/garage-door-designer-styles/">View door styles</a></div><div class="chap" data-i="4"><p class="kicker">Veteran-Owned &amp; Operated Since 2019</p><h2>1,900+ Five-Star Reviews</h2><p class="chap-t">We’re not trying to be the cheapest. We’re focused on being the best, and our 1,900+ five-star reviews prove it.</p><a class="btn ghost" href="https://www.selectgaragedoorservice.com/about/">About Select Garage Doors</a></div>
   </div>
   <div class="reveal"><div class="in reveal-in">
    <h2>Locally &amp; Veteran-Owned</h2>
@@ -281,9 +388,10 @@ html:not(.js-motion) .hero-copy{top:0;bottom:auto;height:100svh;min-height:620px
     <a class="glass" href="https://www.selectgaragedoorservice.com/commercial/"><img src="img/After-4.jpg" alt="" width="1000" height="613"><span>Commercial</span></a>
     <a class="glass" href="https://www.selectgaragedoorservice.com/service-areas/"><img src="img/After-9-1-843x557.jpg" alt="" width="843" height="557"><span>Service Areas</span></a>
    </div></div></div>
+  <div class="hrail" aria-hidden="true"><span id="hrn">01</span><span class="hrl"><i></i><i></i><i></i><i></i><i></i></span><span>05</span></div>
  </div>
 </section>
-<div class="rail" aria-hidden="true"><span class="rail-n" id="railn">01</span><span class="rail-line"><span class="rail-fill" id="railf"></span></span><span class="rail-n">08</span></div>
+
 
 <section class="sand">
  <div class="stage">
@@ -316,9 +424,11 @@ html:not(.js-motion) .hero-copy{top:0;bottom:auto;height:100svh;min-height:620px
  <ol class="rows"><li><div class="in rw"><h3><i></i>Book Online or Call</h3><p>Request a garage door service visit. Tell us what is happening with the door. Ask about visit availability and any assessment fee.</p></div></li><li><div class="in rw"><h3><i></i>Professional Evaluation</h3><p>The technician checks the problem and explains the repair options. Ask what the quote covers before approving work.</p></div></li><li><div class="in rw"><h3><i></i>Get Multiple Options to Suit Your Budget</h3><p>We present you with clear repair or replacement options with upfront pricing no pressure, no upselling</p></div></li><li><div class="in rw"><h3><i></i>Receive Five-Star Service</h3><p>Experience reliable service and smooth results. We ensure your garage door works safely and efficiently every time.</p></div></li></ol>
 </section>
 
-<section class="revs"><div class="in"><div class="std-h"><h2>Hear From 1,900+ Five-Star Reviews</h2><p>Three of them, word for word.</p></div></div>
- <ol class="rows"><li><div class="in rw"><h3><img class="av" src="img/Lauren-Dobyns.png" alt="" width="72" height="72" loading="lazy">Lauren Dobyns</h3><div><p class="ex">“I am so glad I called Select Garage doors. My spring broke on my garage door and locked me out of access to my…”</p><p class="full" hidden>“I am so glad I called Select Garage doors. My spring broke on my garage door and locked me out of access to my house. They responded same day and were fast and efficient making sure we were aware of all things needed to keep the garage working. Technician was super informative and friendly as well. 100% recommend.”</p><button class="btn line sm rd" aria-expanded="false">Read full review</button></div></div></li><li><div class="in rw"><h3><img class="av" src="img/Brandy-Heitzenrater.png" alt="" width="72" height="72" loading="lazy">Brandy Heitzenrater</h3><div><p class="ex">“I scheduled an appointment for an estimate. They were able to install right then. It didn’t take long and they cleaned everything up after…”</p><p class="full" hidden>“I scheduled an appointment for an estimate. They were able to install right then. It didn’t take long and they cleaned everything up after themselves. The install went very well and they were meticulous about where the wires were placed coming out of the ceiling and kept it organized. The door opener is very quiet which is really nice.”</p><button class="btn line sm rd" aria-expanded="false">Read full review</button></div></div></li><li><div class="in rw"><h3><img class="av" src="img/Caleb-Floyd.png" alt="" width="72" height="72" loading="lazy">Caleb Floyd</h3><div><p class="ex">“Had a garage door put in in February it broke down in August. But they came and fixed it up all nice now it…”</p><p class="full" hidden>“Had a garage door put in in February it broke down in August. But they came and fixed it up all nice now it works great and they didn’t charge me for the repair service. So I think they did great on the fixer upper. And I would recommend them for garage door services they were nice and super professional about the whole thing. They let me know they stand by there products which is always a good motto to have and fixed me up nicely”</p><button class="btn line sm rd" aria-expanded="false">Read full review</button></div></div></li></ol>
-</section>
+<section class="revs"><div class="in revs-in">
+ <div class="score"><div class="score-box"><p class="big">1,900+</p><p class="stars5" role="img" aria-label="Five stars">★★★★★</p><p class="score-l">five-star reviews</p>
+  <h2>Don’t Take Our Word For It</h2><a class="btn red" href="https://www.selectgaragedoorservice.com/?spdirect=uu9p8si3no">Schedule a Service</a></div></div>
+ <div class="rcards"><figure class="rc"><p class="stars5 sm" role="img" aria-label="Five stars">★★★★★</p><blockquote><p>I am so glad I called Select Garage doors. My spring broke on my garage door and locked me out of access to my house. They responded same day and were fast and efficient making sure we were aware of all things needed to keep the garage working. Technician was super informative and friendly as well. 100% recommend.</p></blockquote><figcaption><img class="av" src="img/Lauren-Dobyns.png" alt="" width="72" height="72" loading="lazy"><span>Lauren Dobyns</span></figcaption></figure><figure class="rc"><p class="stars5 sm" role="img" aria-label="Five stars">★★★★★</p><blockquote><p>I scheduled an appointment for an estimate. They were able to install right then. It didn’t take long and they cleaned everything up after themselves. The install went very well and they were meticulous about where the wires were placed coming out of the ceiling and kept it organized. The door opener is very quiet which is really nice.</p></blockquote><figcaption><img class="av" src="img/Brandy-Heitzenrater.png" alt="" width="72" height="72" loading="lazy"><span>Brandy Heitzenrater</span></figcaption></figure><figure class="rc"><p class="stars5 sm" role="img" aria-label="Five stars">★★★★★</p><blockquote><p>Had a garage door put in in February it broke down in August. But they came and fixed it up all nice now it works great and they didn’t charge me for the repair service. So I think they did great on the fixer upper. And I would recommend them for garage door services they were nice and super professional about the whole thing. They let me know they stand by there products which is always a good motto to have and fixed me up nicely</p></blockquote><figcaption><img class="av" src="img/Caleb-Floyd.png" alt="" width="72" height="72" loading="lazy"><span>Caleb Floyd</span></figcaption></figure></div>
+</div></section>
 
 <section class="work"><div class="in">
  <div class="work-h"><div><h2>See the Transformation</h2><p class="lead">See why Colorado trusts Select Garage Doors.</p></div><a class="btn line" href="https://www.selectgaragedoorservice.com/?spdirect=uu9p8si3no">Schedule a Service</a></div>
@@ -338,121 +448,191 @@ html:not(.js-motion) .hero-copy{top:0;bottom:auto;height:100svh;min-height:620px
  <a class="dmq" href="https://www.selectgaragedoorservice.com/?spdirect=uu9p8si3no"><span class="sr">Schedule an appointment</span><span class="trk" aria-hidden="true"><span>What Are You Waiting For? Schedule an Appointment Today.</span><svg class="dg" viewBox="0 0 40 40" aria-hidden="true"><path d="M8 32 32 8M14 8h18v18" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>What Are You Waiting For? Schedule an Appointment Today.</span><svg class="dg" viewBox="0 0 40 40" aria-hidden="true"><path d="M8 32 32 8M14 8h18v18" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>What Are You Waiting For? Schedule an Appointment Today.</span><svg class="dg" viewBox="0 0 40 40" aria-hidden="true"><path d="M8 32 32 8M14 8h18v18" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>What Are You Waiting For? Schedule an Appointment Today.</span><svg class="dg" viewBox="0 0 40 40" aria-hidden="true"><path d="M8 32 32 8M14 8h18v18" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>What Are You Waiting For? Schedule an Appointment Today.</span><svg class="dg" viewBox="0 0 40 40" aria-hidden="true"><path d="M8 32 32 8M14 8h18v18" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>What Are You Waiting For? Schedule an Appointment Today.</span><svg class="dg" viewBox="0 0 40 40" aria-hidden="true"><path d="M8 32 32 8M14 8h18v18" fill="none" stroke="currentColor" stroke-width="2"/></svg></span></a>
 </section>
 
-<section class="std"><div class="in">
- <div class="std-h"><h2>Garage Door Services</h2><p>A garage door does more than secure your garage, it impacts your day-to-day routine, adds to curb appeal, and helps keep your home or business safe.</p></div>
- <div class="std-cols"><div><h3>Residential</h3><ul><li><a href="https://www.selectgaragedoorservice.com/residential/garage-door-spring-repair/">Garage Door Spring Repair</a></li><li><a href="https://www.selectgaragedoorservice.com/residential/emergency-garage-door/">Emergency Garage Door Service</a></li><li><a href="https://www.selectgaragedoorservice.com/residential/garage-door-accessories/">Garage Door Accessories</a></li><li><a href="https://www.selectgaragedoorservice.com/residential/garage-door-designer-styles/">Garage Door Designer &amp; Styles</a></li><li><a href="https://www.selectgaragedoorservice.com/residential/garage-door-installation/">Garage Door Installation</a></li><li><a href="https://www.selectgaragedoorservice.com/residential/garage-door-maintenance/">Garage Door Maintenance</a></li><li><a href="https://www.selectgaragedoorservice.com/residential/garage-door-opener-installation/">Garage Door Opener Installation</a></li><li><a href="https://www.selectgaragedoorservice.com/residential/opener-repair/">Garage Door Opener Repair</a></li><li><a href="https://www.selectgaragedoorservice.com/residential/garage-door-opener/">Garage Door Opener Services</a></li><li><a href="https://www.selectgaragedoorservice.com/residential/garage-door-repair/">Garage Door Repair</a></li></ul></div><div><h3>Commercial</h3><ul><li><a href="https://www.selectgaragedoorservice.com/commercial/garage-door-repair/">Commercial Garage Door Repair</a></li><li><a href="https://www.selectgaragedoorservice.com/commercial/garage-door-maintenance/">Commercial Maintenance</a></li><li><a href="https://www.selectgaragedoorservice.com/commercial/opener-installation/">Commercial Opener Installation</a></li><li><a href="https://www.selectgaragedoorservice.com/commercial/opener-repair/">Commercial Opener Repair</a></li><li><a href="https://www.selectgaragedoorservice.com/commercial/garage-door-operators/">Commercial Operators</a></li><li><a href="https://www.selectgaragedoorservice.com/commercial/garage-door-spring-repair/">Commercial Spring Repair</a></li><li><a href="https://www.selectgaragedoorservice.com/commercial/custom-garage-door/">Custom Garage Door</a></li><li><a href="https://www.selectgaragedoorservice.com/commercial/high-speed-doors/">High-Speed Doors</a></li><li><a href="https://www.selectgaragedoorservice.com/commercial/rolling-steel-doors/">Rolling Steel Doors</a></li><li><a href="https://www.selectgaragedoorservice.com/commercial/sectional-overhead-doors/">Sectional Overhead Doors</a></li></ul></div></div>
+<section class="svc" id="services-list"><div class="in">
+ <div class="svc-h"><h2>Garage Door Services</h2><div class="seg" role="tablist" aria-label="Service type">
+  <button role="tab" id="t-res" aria-selected="true" aria-controls="p-res">Residential</button><button role="tab" id="t-com" aria-selected="false" aria-controls="p-com" tabindex="-1">Commercial</button></div></div>
+ <div class="svc-grid">
+  <div class="svc-lists">
+   <ul id="p-res" role="tabpanel" aria-labelledby="t-res"><li><a href="https://www.selectgaragedoorservice.com/residential/garage-door-spring-repair/" data-img="img/After-1-1-843x557.jpg"><span>Garage Door Spring Repair</span><b class="go">View</b></a></li><li><a href="https://www.selectgaragedoorservice.com/residential/emergency-garage-door/" data-img="img/After-3-843x557.jpg"><span>Emergency Garage Door Service</span><b class="go">View</b></a></li><li><a href="https://www.selectgaragedoorservice.com/residential/garage-door-accessories/" data-img="img/After-2-843x557.jpg"><span>Garage Door Accessories</span><b class="go">View</b></a></li><li><a href="https://www.selectgaragedoorservice.com/residential/garage-door-designer-styles/" data-img="img/After-5-843x557.jpg"><span>Garage Door Designer &amp; Styles</span><b class="go">View</b></a></li><li><a href="https://www.selectgaragedoorservice.com/residential/garage-door-installation/" data-img="img/After-9-1-843x557.jpg"><span>Garage Door Installation</span><b class="go">View</b></a></li><li><a href="https://www.selectgaragedoorservice.com/residential/garage-door-maintenance/" data-img="img/After-8-2-843x557.jpg"><span>Garage Door Maintenance</span><b class="go">View</b></a></li><li><a href="https://www.selectgaragedoorservice.com/residential/garage-door-opener-installation/" data-img="img/After-7-843x557.jpg"><span>Garage Door Opener Installation</span><b class="go">View</b></a></li><li><a href="https://www.selectgaragedoorservice.com/residential/opener-repair/" data-img="img/After-6-843x557.jpg"><span>Garage Door Opener Repair</span><b class="go">View</b></a></li><li><a href="https://www.selectgaragedoorservice.com/residential/garage-door-opener/" data-img="img/After-1-1-843x557.jpg"><span>Garage Door Opener Services</span><b class="go">View</b></a></li><li><a href="https://www.selectgaragedoorservice.com/residential/garage-door-repair/" data-img="img/After-3-843x557.jpg"><span>Garage Door Repair</span><b class="go">View</b></a></li></ul>
+   <ul id="p-com" role="tabpanel" aria-labelledby="t-com" hidden><li><a href="https://www.selectgaragedoorservice.com/commercial/garage-door-repair/"><span>Commercial Garage Door Repair</span><b class="go">View</b></a></li><li><a href="https://www.selectgaragedoorservice.com/commercial/garage-door-maintenance/"><span>Commercial Maintenance</span><b class="go">View</b></a></li><li><a href="https://www.selectgaragedoorservice.com/commercial/opener-installation/"><span>Commercial Opener Installation</span><b class="go">View</b></a></li><li><a href="https://www.selectgaragedoorservice.com/commercial/opener-repair/"><span>Commercial Opener Repair</span><b class="go">View</b></a></li><li><a href="https://www.selectgaragedoorservice.com/commercial/garage-door-operators/"><span>Commercial Operators</span><b class="go">View</b></a></li><li><a href="https://www.selectgaragedoorservice.com/commercial/garage-door-spring-repair/"><span>Commercial Spring Repair</span><b class="go">View</b></a></li><li><a href="https://www.selectgaragedoorservice.com/commercial/custom-garage-door/"><span>Custom Garage Door</span><b class="go">View</b></a></li><li><a href="https://www.selectgaragedoorservice.com/commercial/high-speed-doors/"><span>High-Speed Doors</span><b class="go">View</b></a></li><li><a href="https://www.selectgaragedoorservice.com/commercial/rolling-steel-doors/"><span>Rolling Steel Doors</span><b class="go">View</b></a></li><li><a href="https://www.selectgaragedoorservice.com/commercial/sectional-overhead-doors/"><span>Sectional Overhead Doors</span><b class="go">View</b></a></li></ul>
+  </div>
+  <div class="svc-pic" aria-hidden="true"><img id="svcimg" src="img/After-1-1-843x557.jpg" alt="" width="843" height="557" loading="lazy">
+   <div class="svc-note res"><p>A garage door does more than secure your garage, it impacts your day-to-day routine, adds to curb appeal, and helps keep your home or business safe.</p></div>
+   <div class="svc-note com" hidden><p>If a loading bay door sticks, jams, or moves unevenly, tell us which opening is affected and whether it blocks access.</p></div></div>
+ </div>
 </div></section>
 
 
 <section class="faq"><div class="in faq-in">
- <div><h2>Frequently asked questions</h2><button class="btn dark" id="faqmore" aria-expanded="false" aria-controls="faqlist">See more</button></div>
- <div class="acc" id="faqlist"><details><summary>Can I reach you 24/7, including nights, weekends and holidays?<span aria-hidden="true">+</span></summary><p>Yes, by phone. Our phone line is answered 24/7, including nights, weekends and holidays. Repair visits are scheduled 8 am to 5 pm, Monday to Friday. Call us at (720) 339-2442.</p></details><details><summary>How soon can I get a garage door repair appointment?<span aria-hidden="true">+</span></summary><p>Call (720) 339-2442 with your address and describe what the door is doing. Ask for the next available repair appointment. Timing depends on your location and the schedule.</p></details><details><summary>What garage door services do you offer?<span aria-hidden="true">+</span></summary><p>We provide a full range of garage door services, including installation, repair, replacement, and maintenance. Whether you need a new garage door, an opener repair or routine maintenance, Select Garage Doors is ready to help.</p></details><details><summary>How long does a garage door installation take?<span aria-hidden="true">+</span></summary><p>Installation time depends on the door you choose and the condition of the opening. Select Garage Doors confirms the schedule with you when the estimate is approved and brings the parts the job needs.</p></details><details><summary>What types of garage doors do you install?<span aria-hidden="true">+</span></summary><p>We install a variety of garage doors including traditional, modern, insulated, and custom designs. Select Garage Doors can help you choose the best option based on your style, budget, and functionality needs.</p></details><details class=more><summary>Is Select Garage Doors a veteran-owned business?<span aria-hidden="true">+</span></summary><p>Yes, Select Garage Doors is proudly veteran-owned and operated, bringing the same discipline, integrity, and commitment to excellence from military service to every job we perform. When you hire us, you’re supporting a local, veteran-led company that takes pride in serving our community with honor.</p></details><details class=more><summary>What does your BBB A+ rating mean for me?<span aria-hidden="true">+</span></summary><p>Our BBB A+ rating means you can trust that Select Garage Doors is committed to honest business practices, transparent pricing, and resolving any concerns quickly and professionally. It’s an independent, third-party verification that we consistently deliver on our promises, giving you complete peace of mind before we ever arrive at your door.</p></details></div>
+ <div class="help"><div class="help-box"><img src="img/After-8-2-843x557.jpg" alt="" width="843" height="557" loading="lazy">
+  <div class="help-t"><h2>Frequently Asked Questions</h2><p>Our call line is open 24/7. Repair visits are scheduled 8 am to 5 pm, Monday to Friday.</p>
+  <div class="row"><a class="btn red" href="https://www.selectgaragedoorservice.com/?spdirect=uu9p8si3no">Schedule a Service</a><a class="btn line" href="tel:7203392442">Call (720) 339-2442</a></div></div></div></div>
+ <div class="acc"><details open><summary><span class="q">Can I reach you 24/7, including nights, weekends and holidays?</span><span class="pm" aria-hidden="true"></span></summary><div class="a"><p>Yes, by phone. Our phone line is answered 24/7, including nights, weekends and holidays. Repair visits are scheduled 8 am to 5 pm, Monday to Friday. Call us at (720) 339-2442.</p></div></details><details><summary><span class="q">How soon can I get a garage door repair appointment?</span><span class="pm" aria-hidden="true"></span></summary><div class="a"><p>Call (720) 339-2442 with your address and describe what the door is doing. Ask for the next available repair appointment. Timing depends on your location and the schedule.</p></div></details><details><summary><span class="q">What garage door services do you offer?</span><span class="pm" aria-hidden="true"></span></summary><div class="a"><p>We provide a full range of garage door services, including installation, repair, replacement, and maintenance. Whether you need a new garage door, an opener repair or routine maintenance, Select Garage Doors is ready to help.</p></div></details><details><summary><span class="q">How long does a garage door installation take?</span><span class="pm" aria-hidden="true"></span></summary><div class="a"><p>Installation time depends on the door you choose and the condition of the opening. Select Garage Doors confirms the schedule with you when the estimate is approved and brings the parts the job needs.</p></div></details><details><summary><span class="q">What types of garage doors do you install?</span><span class="pm" aria-hidden="true"></span></summary><div class="a"><p>We install a variety of garage doors including traditional, modern, insulated, and custom designs. Select Garage Doors can help you choose the best option based on your style, budget, and functionality needs.</p></div></details><details><summary><span class="q">Is Select Garage Doors a veteran-owned business?</span><span class="pm" aria-hidden="true"></span></summary><div class="a"><p>Yes, Select Garage Doors is proudly veteran-owned and operated, bringing the same discipline, integrity, and commitment to excellence from military service to every job we perform. When you hire us, you’re supporting a local, veteran-led company that takes pride in serving our community with honor.</p></div></details><details><summary><span class="q">What does your BBB A+ rating mean for me?</span><span class="pm" aria-hidden="true"></span></summary><div class="a"><p>Our BBB A+ rating means you can trust that Select Garage Doors is committed to honest business practices, transparent pricing, and resolving any concerns quickly and professionally. It’s an independent, third-party verification that we consistently deliver on our promises, giving you complete peace of mind before we ever arrive at your door.</p></div></details></div>
 </div></section>
 </main>
+<section class="oka" aria-labelledby="oka-h">
+ <h2 id="oka-h" class="sr">Peace of Mind Every Time!</h2>
+ <div class="oka-stage">
+  <div class="oka-media" aria-hidden="true"><img class="od" src="img/door-1.jpg" alt="" width="800" height="430" loading="lazy"><img class="od" src="img/door-2.jpg" alt="" width="800" height="430" loading="lazy"><img class="od" src="img/door-3.jpg" alt="" width="800" height="430" loading="lazy"><img class="od" src="img/door-4.jpg" alt="" width="800" height="430" loading="lazy"><img class="od" src="img/door-5.jpg" alt="" width="800" height="430" loading="lazy"><img class="od" src="img/door-6.jpg" alt="" width="800" height="430" loading="lazy"><img class="od" src="img/door-7.jpg" alt="" width="800" height="430" loading="lazy"><img class="od" src="img/door-8.jpg" alt="" width="800" height="430" loading="lazy"></div>
+  <div class="oka-tick" aria-hidden="true"><div class="oka-trk"><span>Peace of Mind Every Time</span><i></i><span>Peace of Mind Every Time</span><i></i><span>Peace of Mind Every Time</span><i></i><span>Peace of Mind Every Time</span><i></i><span>Peace of Mind Every Time</span><i></i><span>Peace of Mind Every Time</span><i></i></div></div>
+ </div>
+ <p class="oka-t">Ready to Fix or Upgrade Your Garage Door? Book now and schedule your first service.</p>
+ <a class="btn red big" href="https://www.selectgaragedoorservice.com/?spdirect=uu9p8si3no">Schedule a Service</a>
+</section>
 <footer class="ft"><div class="in">
- <div class="ft-grid"><img class="ft-logo" src="img/logo.png" alt="Select Garage Doors" width="661" height="346" loading="lazy">
-  <a class="ft-tile" href="https://www.selectgaragedoorservice.com/residential/">Residential</a><a class="ft-tile" href="https://www.selectgaragedoorservice.com/commercial/">Commercial</a><a class="ft-tile" href="https://www.selectgaragedoorservice.com/service-areas/">Service Areas</a></div>
- <div class="ft-bar"><span>© Select Garage Doors 2026. All Rights Reserved</span><span class="ft-links"><a href="https://www.selectgaragedoorservice.com/contact/">Contact</a><a href="tel:7203392442">(720) 339-2442</a></span></div>
- <p class="mock">Design mockup modelled on the yucca.co.za homepage. Not live. Copy, photos and links come from the live Select Garage Doors homepage, 6 Dec 2026.</p>
+ <div class="ft-bar"><a class="ft-mark" href="https://www.selectgaragedoorservice.com/"><img src="img/logo.png" alt="Select Garage Doors" width="661" height="346" loading="lazy"></a><span>© Select Garage Doors 2026. All Rights Reserved</span>
+  <span class="ft-links"><a href="https://www.selectgaragedoorservice.com/residential/">Residential</a><a href="https://www.selectgaragedoorservice.com/commercial/">Commercial</a><a href="https://www.selectgaragedoorservice.com/service-areas/">Service Areas</a><a href="https://www.selectgaragedoorservice.com/contact/">Contact</a><a href="tel:7203392442">(720) 339-2442</a></span></div>
+ <p class="mock">Design mockup modelled on the yucca.co.za homepage, with ideas from super-blini-ab263d00.netlify.app and oka.com. Not live. Copy, photos and links come from the live Select Garage Doors homepage, 6 Dec 2026.</p>
 </div></footer>
 <a class="btn red fab" href="https://www.selectgaragedoorservice.com/?spdirect=uu9p8si3no">Schedule a Service</a>
 <div class="mbar"><a class="btn line" href="tel:7203392442">Call</a><a class="btn red" href="https://www.selectgaragedoorservice.com/?spdirect=uu9p8si3no">Schedule a Service</a></div>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
 <script>{
   const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // notice bar
   $('#barx').addEventListener('click', () => $('#bar').remove());
-  // mobile menu, closed again if the window grows past the breakpoint
+
+  // mobile menu: Escape closes it, and it closes if the window grows past the breakpoint
   const mb = $('.menu'), mn = $('#mnav');
   const setMenu = o => { mb.setAttribute('aria-expanded', String(o)); mn.hidden = !o; };
   mb.addEventListener('click', () => setMenu(mb.getAttribute('aria-expanded') !== 'true'));
   addEventListener('keydown', ev => { if (ev.key === 'Escape' && !mn.hidden) { setMenu(false); mb.focus(); } });
   matchMedia('(min-width:1101px)').addEventListener('change', m => { if (m.matches) setMenu(false); });
+
   // photo band cards: one open at a time
   const cards = $$('.sc');
-  cards.forEach(c => $('.sc-h', c).addEventListener('click', () => cards.forEach(x => {
-    const on = x === c; x.classList.toggle('open', on); $('.sc-h', x).setAttribute('aria-expanded', String(on));
-  })));
+  const openCard = c => cards.forEach(x => { const on = x === c; x.classList.toggle('open', on); $('.sc-h', x).setAttribute('aria-expanded', String(on)); });
+  cards.forEach(c => $('.sc-h', c).addEventListener('click', () => openCard(c)));
+
   // before / after image cards
   $$('.pc-img').forEach(b => b.addEventListener('click', () => {
     const on = b.getAttribute('aria-pressed') !== 'true';
-    b.setAttribute('aria-pressed', String(on));
-    $('.tag', b).textContent = on ? 'Before' : 'After';
+    b.setAttribute('aria-pressed', String(on)); $('.tag', b).textContent = on ? 'Before' : 'After';
   }));
-  // full review toggle
-  $$('.rd').forEach(b => b.addEventListener('click', () => {
-    const box = b.parentElement, o = b.getAttribute('aria-expanded') === 'true';
-    $('.ex', box).hidden = !o; $('.full', box).hidden = o;
-    b.setAttribute('aria-expanded', String(!o)); b.textContent = o ? 'Read full review' : 'Show less';
-  }));
-  // FAQ see more
-  const fm = $('#faqmore');
-  fm.addEventListener('click', () => {
-    const o = fm.getAttribute('aria-expanded') === 'true';
-    $('.acc').classList.toggle('all', !o); fm.setAttribute('aria-expanded', String(!o)); fm.textContent = o ? 'See more' : 'See less';
+
+  // services: Residential / Commercial tabs (arrow keys move between tabs) and a photo per residential service
+  const tabs = $$('.seg [role=tab]'), img = $('#svcimg');
+  const selectTab = t => {
+    tabs.forEach(x => { const on = x === t; x.setAttribute('aria-selected', String(on)); x.tabIndex = on ? 0 : -1; $('#' + x.getAttribute('aria-controls')).hidden = !on; });
+    const res = t.id === 't-res';
+    $('.svc-note.res').hidden = !res; $('.svc-note.com').hidden = res;
+    img.style.opacity = res ? '1' : '.35';
+  };
+  tabs.forEach((t, i) => {
+    t.addEventListener('click', () => selectTab(t));
+    t.addEventListener('keydown', ev => {
+      if (ev.key === 'ArrowRight' || ev.key === 'ArrowLeft') { const n = tabs[(i + (ev.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length]; selectTab(n); n.focus(); }
+    });
   });
+  $$('#p-res a').forEach(a => {
+    const show = () => { $$('#p-res a').forEach(x => x.classList.toggle('on', x === a)); if (img.getAttribute('src') !== a.dataset.img) img.src = a.dataset.img; };
+    a.addEventListener('mouseenter', show); a.addEventListener('focus', show);
+  });
+
+  // FAQ: one answer open at a time
+  const dets = $$('.faq details');
+  dets.forEach(d => d.addEventListener('toggle', () => { if (d.open) dets.forEach(x => { if (x !== d) x.open = false; }); }));
+
+  // Oka-style band: the centre door changes like a flip book while the band is on screen
+  const ods = $$('.od'); let odi = 0, odt = null;
+  const flip = () => { ods[odi].classList.remove('on'); odi = (odi + 1) % ods.length; ods[odi].classList.add('on'); };
+  if (!reduce) new IntersectionObserver(es => es.forEach(en => {
+    if (en.isIntersecting && !odt) odt = setInterval(flip, 650);
+    if (!en.isIntersecting && odt) { clearInterval(odt); odt = null; }
+  })).observe($('.oka'));
+
   // floating Schedule a Service button after the hero
   const fab = $('.fab'), hero = $('.hero');
   const fx = () => { fab.style.visibility = hero.getBoundingClientRect().bottom < 0 ? 'visible' : 'hidden'; };
   addEventListener('scroll', fx, { passive: true }); fx();
 }
-// ---- Yucca-style scroll motion (skipped entirely when the visitor asks for reduced motion) ----
+
+// ---- scroll motion (skipped entirely when the visitor asks for reduced motion) ----
 {
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (!reduce) {
     document.documentElement.classList.add('js-motion');
     const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
     const hd = $('.hd'); let lastY = scrollY;
+    hd.classList.add('over');
     // smooth scrolling like yucca.co.za (Lenis); the page still scrolls normally if the library fails to load
     let lenis = null;
     try { if (window.Lenis) { lenis = new Lenis({ lerp: 0.1 }); const raf = t => { lenis.raf(t); requestAnimationFrame(raf); }; requestAnimationFrame(raf); } } catch (err) { lenis = null; }
-    // what reveals: photos wipe up, headings and text rise in
-    $$('.pc-img, .navy-door, .ft-tile').forEach(el => el.classList.add('rv'));
-    $$('.info-top > *, .work-h, .std-h > *, .rows li, .std-cols li, .navy h2, .navy-cols > *, .sand-cta, .faq-in > *').forEach(el => el.classList.add('up'));
+
+    // reveals: photos wipe up, text rises in
+    $$('.pc-img, .rc, .help-box, .svc-pic').forEach(el => el.classList.add('rv'));
+    $$('.info-top > *, .work-h, .rows li, .navy h2, .navy-cols > *, .sand-cta, .score-box, .svc-h, .svc-lists, .faq .acc details, .oka-t').forEach(el => el.classList.add('up'));
     const io = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) { en.target.classList.add('on'); io.unobserve(en.target); } }), { rootMargin: '0px 0px -8% 0px' });
     $$('.rv, .up').forEach(el => io.observe(el));
+
     // photo band: cards start closed and the first opens when the band comes into view
     const sol = $('.sol'), cards = $$('.sc');
     cards.forEach(c => { c.classList.remove('open'); $('.sc-h', c).setAttribute('aria-expanded', 'false'); });
     const io2 = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) {
       setTimeout(() => { if (!$('.sc.open')) { cards[0].classList.add('open'); $('.sc-h', cards[0]).setAttribute('aria-expanded', 'true'); } }, 250); io2.disconnect(); } }), { threshold: 0.35 });
     io2.observe(sol);
-    // header hides while scrolling down, comes back when scrolling up
-    // scroll-linked pieces
-    const reveal = $('.reveal'); hd.classList.add('over');
-    const hero = $('.hero'), door = $('.door'), copy = $('.hero-copy'), railf = $('#railf'), railn = $('#railn');
-    const secs = $$('main > section');
-    $('.rail .rail-n:last-child').textContent = String(secs.length).padStart(2, '0');
-    const heroBg = $('.door .bg'), solBg = $('.sol .bg'), logo = $('.stage-logo'), stage = $('.stage');
-    const rows = $$('.mq-row').map(r => ({ el: $('.trk', r), dir: +r.dataset.dir, box: r }));
+
+    // hero: one chapter (door) per scroll step, then the garage door rolls up
+    const hero = $('.hero'), door = $('.door'), copy = $('.hero-copy'), reveal = $('.reveal');
+    const layers = $$('.door .layer'), chaps = $$('.chap'), ticks = $$('.hrl i'), hrn = $('#hrn'), hrail = $('.hrail');
+    const N = layers.length;
+    hero.style.height = (N + 1.6) * 100 + 'vh';
+    const clamp = x => x < 0 ? 0 : x > 1 ? 1 : x;
+    const ease = x => 1 - Math.pow(1 - clamp(x), 3);
+    let cur = -1;
+
+    const solBg = $('.sol .bg'), logo = $('.stage-logo'), stage = $('.stage');
+    const rows = $$('.mq-row').map(r => ({ el: $('.trk', r), dir: +r.dataset.dir }));
+    const mnHidden = () => $('#mnav').hidden;
+
     const tick = () => {
       const y = scrollY, vh = innerHeight;
-      if (Math.abs(y - lastY) > 6) { hd.classList.toggle('hide', y > lastY && y > hero.offsetHeight && $('#mnav').hidden); lastY = y; }
-      // hero scene: camera pushes in, headline lifts away, then the garage door rolls up
+      if (Math.abs(y - lastY) > 6) { hd.classList.toggle('hide', y > lastY && y > hero.offsetHeight && mnHidden()); lastY = y; }
+
       const hr = hero.getBoundingClientRect(), span = hr.height - vh;
-      const p = span > 0 ? Math.min(1, Math.max(0, -hr.top / span)) : 0;
-      const ease = x => x < 0 ? 0 : x > 1 ? 1 : 1 - Math.pow(1 - x, 3);
-      const zoom = ease(p / 0.45), lift = ease((p - 0.42) / 0.5), fade = ease((p - 0.2) / 0.25);
-      heroBg.style.transform = `scale(${1 + zoom * 0.14}) translateY(${zoom * 2}%)`;
+      const p = span > 0 ? clamp(-hr.top / span) : 0;
+      const CH = 0.82;                                   // share of the hero used by the chapters
+      const c = Math.min(N - 0.0001, (p / CH) * N);       // 0..N
+      const idx = Math.floor(c), t = c - idx;
+      layers.forEach((l, i) => {
+        let o = 0;
+        if (i === idx) o = 1;
+        if (i === idx + 1) o = ease((t - 0.72) / 0.28);
+        l.style.opacity = String(o);
+        const local = i === idx ? t : i === idx + 1 ? 0 : 1;
+        l.style.transform = `scale(${1.02 + local * 0.1})`;
+      });
+      const show = t < 0.72 || idx === N - 1 ? idx : idx + 1;
+      if (show !== cur) {
+        cur = show;
+        chaps.forEach((ch, i) => { const on = i === show; ch.classList.toggle('on', on); ch.inert = !on; });
+        ticks.forEach((k, i) => k.classList.toggle('on', i === show));
+        hrn.textContent = String(show + 1).padStart(2, '0');
+      }
+      const lift = ease((p - CH) / (1 - CH));
       door.style.transform = `translateY(${-lift * 102}%)`;
-      copy.style.opacity = String(1 - fade); copy.style.transform = `translateY(${-fade * 60}px)`;
-      copy.style.visibility = fade > 0.97 ? 'hidden' : 'visible'; copy.style.pointerEvents = fade > 0.5 ? 'none' : '';
-      reveal.inert = lift < 0.6; door.style.pointerEvents = lift > 0.6 ? 'none' : '';
+      copy.style.opacity = String(1 - ease((p - CH + 0.02) / 0.06));
+      copy.style.visibility = lift > 0.3 ? 'hidden' : 'visible';
+      hrail.style.opacity = String(1 - lift);
+      reveal.inert = lift < 0.6;
+      door.style.pointerEvents = lift > 0.6 ? 'none' : '';
       hd.classList.toggle('over', hr.bottom - vh > 40 && lift < 0.85);
-      // right-hand section rail
-      const doc = document.documentElement.scrollHeight - vh;
-      railf.style.height = (doc > 0 ? (y / doc) * 100 : 0) + '%';
-      let idx = 0; secs.forEach((sec, i) => { if (sec.getBoundingClientRect().top < vh * 0.5) idx = i; });
-      railn.textContent = String(idx + 1).padStart(2, '0');
+
+      // photo band parallax
       const sr = solBg.parentElement.getBoundingClientRect();
       if (sr.bottom > 0 && sr.top < vh) solBg.style.transform = `translateY(${(sr.top / vh) * -60}px)`;
+      // sand band: words slide with the scroll, the logo floats
       const st = stage.getBoundingClientRect();
       if (st.bottom > 0 && st.top < vh) {
-        const p = 1 - (st.top + st.height) / (vh + st.height);          // 0 entering, 1 leaving
-        rows.forEach(r => { r.el.style.transform = `translateX(${r.dir * (p * 520) - 300}px)`; });
-        logo.style.transform = `translateY(${(0.5 - p) * 60}px) rotate(${(0.5 - p) * -6}deg) scale(${0.94 + Math.sin(p * Math.PI) * 0.08})`;
+        const q = 1 - (st.top + st.height) / (vh + st.height);
+        rows.forEach(r => { r.el.style.transform = `translateX(${r.dir * (q * 520) - 300}px)`; });
+        logo.style.transform = `translateY(${(0.5 - q) * 60}px) rotate(${(0.5 - q) * -6}deg) scale(${0.94 + Math.sin(q * Math.PI) * 0.08})`;
       }
     };
-    if (lenis) lenis.on('scroll', tick); addEventListener('scroll', tick, { passive: true }); addEventListener('resize', tick); tick();
+    if (lenis) lenis.on('scroll', tick);
+    addEventListener('scroll', tick, { passive: true }); addEventListener('resize', tick); tick();
   }
 }
 </script>
