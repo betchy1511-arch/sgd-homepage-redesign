@@ -103,7 +103,7 @@
   words.forEach(split);
 
   const mark2 = (sel, cls, stagger) => document.querySelectorAll(sel).forEach((el, k) => { el.classList.add(cls); if (stagger) el.style.setProperty('--d', k % stagger); });
-  mark2('.intro .side > *, .doors .head > *, .services .side > *, .tabs, .rv-text > .small, .rv-two .rev, .work .head > *, .fin > *, .faq .side > p, .faq .side > .btn, .c-in > .small, .contact .row, .foot .wrap > div', 'rv', 4);
+  mark2('.intro .side > *, .doors .head > *, .services .side > *, .tabs, .rv-text > .small, .rv-two .rev, .work .head > *, .fin > *, .faq .side > p, .faq .side > .btn, .c-side, .foot .wrap > div', 'rv', 4);
   mark2('.card', 'rv', 0); document.querySelectorAll('.card').forEach((c, k) => c.style.setProperty('--d', k));
   mark2('.rv-img, .ba .flip', 'rv-im', 2);
   document.querySelectorAll('.card:not(.end)').forEach(c => c.classList.add('rv-im'));
