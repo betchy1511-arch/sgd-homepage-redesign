@@ -1,4 +1,4 @@
-/* SGD v4, Tilesuite layout. Colours from the live SGD site: navy #112337, blue #274787, red #F12424 (buttons use #D41C1C so white text passes 4.5:1), cream #EEEADD. */
+/* SGD v4, Tilesuite layout. Live SGD site colours: navy #112337, blue #274787, red #F12424, cream #EEEADD. Here: buttons use a darker red #D41C1C so white text passes 4.5:1; --stone is the live cream #EEEADD and --cream #F5F1E6 is a lighter tint of it. */
 :root{--paper:#FFFEFC;--cream:#F5F1E6;--stone:#EEEADD;--ink:#112337;--soft:#4A5566;--line:#D9D4C6;--blue:#274787;--red:#D41C1C;--red-h:#B71515;
 --f:"Hanken Grotesk",system-ui,sans-serif;--w:1320px;--pad:clamp(20px,3vw,44px)}
 *{box-sizing:border-box;margin:0}
@@ -78,7 +78,9 @@ h2{text-wrap:balance;font-weight:400;font-size:clamp(32px,3.2vw,46px);line-heigh
 /* doors rail (the page's one horizontal mechanic) */
 .tint{background:var(--stone)}
 .doors{padding:clamp(70px,7vw,110px) 0}
-.head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:28px}
+.head{display:flex;justify-content:space-between;align-items:center;gap:24px;margin-bottom:28px}
+.head h2{white-space:nowrap;text-wrap:nowrap}
+.card.end .btn{align-self:flex-start}
 .arrows{display:flex;gap:8px;justify-content:flex-end}
 .arrows button{width:48px;height:48px;border:1.5px solid var(--ink);border-radius:6px;font-size:18px;transition:background .2s,color .2s}
 .arrows button:hover{background:var(--ink);color:#fff}
@@ -121,7 +123,6 @@ h2{text-wrap:balance;font-weight:400;font-size:clamp(32px,3.2vw,46px);line-heigh
 
 /* transformations: Tilesuite project grid with before/after tap */
 .work{padding-top:clamp(80px,8vw,130px);padding-bottom:clamp(80px,8vw,130px)}
-.work .head .btn{justify-self:end}
 .grid{display:grid;grid-template-columns:7fr 5fr;gap:28px 14px}
 .flip{position:relative;display:block;width:100%;border-radius:4px;overflow:hidden}
 .flip img{width:100%;height:clamp(240px,32vw,470px);object-fit:cover;transition:opacity .25s}
@@ -189,7 +190,6 @@ h2{text-wrap:balance;font-weight:400;font-size:clamp(32px,3.2vw,46px);line-heigh
  .proof{position:static;justify-items:start;margin-top:28px}
  .hero{justify-content:flex-end;gap:10px}
  .arrows{display:none}
- .work .head .btn{justify-self:start}
 }
 @media (max-width:760px){
  body{padding-bottom:calc(78px + env(safe-area-inset-bottom))}
@@ -204,6 +204,7 @@ h2{text-wrap:balance;font-weight:400;font-size:clamp(32px,3.2vw,46px);line-heigh
  .grid .ba:nth-child(n){grid-column:auto;grid-row:auto}
  .flip img{height:auto;aspect-ratio:3/2}
  .head{flex-direction:column;align-items:flex-start;gap:16px}
+ .head h2{white-space:normal;text-wrap:balance}
  .rv-img{order:-1}.rv-img img{aspect-ratio:3/2}
  .fin ul{grid-template-columns:1fr}.fin .btn{justify-self:start}
  .f-cities{grid-template-columns:1fr 1fr}
