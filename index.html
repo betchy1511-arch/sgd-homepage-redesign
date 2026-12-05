@@ -31,7 +31,8 @@ p{margin:0}
 .btn.sm{min-height:34px;font-size:13px;padding:0 12px}
 
 /* header + notice bar */
-.hd{position:sticky;top:0;z-index:50;background:var(--cream);border-bottom:1px solid #E9E5D7}
+.hd{position:sticky;top:0;z-index:50;background:var(--cream);border-bottom:1px solid #E9E5D7;transition:transform .35s ease-out}
+.hd.hide{transform:translateY(-100%)}
 .hd .in{display:flex;align-items:center;gap:56px;height:80px}
 .logo img{height:52px;width:auto}
 .nav{display:flex;gap:30px;flex:1}
@@ -48,32 +49,30 @@ p{margin:0}
 .bar svg{flex:none}
 .bar button{position:absolute;right:max(24px,calc((100vw - var(--w))/2 + 24px));top:50%;transform:translateY(-50%);background:none;border:0;cursor:pointer;color:var(--ink);width:36px;height:36px;display:grid;place-items:center}
 
-/* hero: full-bleed photo, huge thin headline, three frosted tiles */
-.hero{position:relative;min-height:clamp(640px,calc(100vh - 120px),860px);overflow:hidden;display:flex}
-.hero .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% 40%}
-.hero::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(255,253,245,.95) 0%,rgba(255,253,245,.9) 45%,rgba(255,253,245,.35) 68%,rgba(255,253,245,0) 85%)}
-.hero-in{position:relative;z-index:2;width:100%;display:flex;flex-direction:column;padding-top:36px;padding-bottom:36px}
-.hero h1{font-size:clamp(40px,4.6vw,66px);font-weight:200;line-height:1.1;max-width:11.2em;letter-spacing:-.025em}
-.hero-act{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
-.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,268px));gap:14px;margin-top:auto;padding-top:40px}
-.glass{aspect-ratio:1;display:grid;place-items:center;border-radius:12px;text-decoration:none;font-size:clamp(20px,1.9vw,27px);font-weight:300;color:var(--ink);background:rgba(255,253,245,.5);-webkit-backdrop-filter:blur(22px) saturate(1.2);backdrop-filter:blur(22px) saturate(1.2);border:1px solid rgba(29,29,27,.10);box-shadow:0 1px 2px rgba(29,29,27,.05),0 12px 32px rgba(29,29,27,.08);transition:background-color .2s ease-out}
-.glass:hover{background:rgba(255,253,245,.7)}
+.glass{position:relative;overflow:hidden;isolation:isolate;aspect-ratio:1;display:grid;place-items:center;border-radius:12px;text-decoration:none;font-size:clamp(20px,1.9vw,27px);font-weight:300;color:var(--ink);background:rgba(255,253,245,.5);-webkit-backdrop-filter:blur(22px) saturate(1.2);backdrop-filter:blur(22px) saturate(1.2);border:1px solid rgba(29,29,27,.10);box-shadow:0 1px 2px rgba(29,29,27,.05),0 12px 32px rgba(29,29,27,.08);transition:background-color .2s ease-out}
+.glass img{position:absolute;inset:-10%;width:120%;height:120%;object-fit:cover;z-index:-1;filter:blur(16px) saturate(.9);opacity:.45;transform:scale(1.05);transition:filter .5s ease-out,opacity .5s ease-out,transform .6s ease-out}
+.glass span{position:relative;transition:color .3s ease-out}
+.glass:hover img,.glass:focus-visible img{filter:blur(0);opacity:1;transform:scale(1)}
+.glass:hover span,.glass:focus-visible span{color:#fff;text-shadow:0 1px 12px rgba(0,0,0,.45)}
+.glass::after{content:"";position:absolute;inset:0;z-index:-1;background:rgba(0,0,0,0);transition:background-color .5s ease-out}
+.glass:hover::after,.glass:focus-visible::after{background:rgba(0,0,0,.18)}
 
 /* sand band: two rows of moving words behind a floating door, then a centred line + button */
 .sand{background:var(--sand)}
-.stage{position:relative;height:clamp(420px,52vw,740px);display:flex;flex-direction:column;justify-content:center;gap:10px;overflow:hidden}
+.stage{position:relative;display:flex;flex-direction:column;justify-content:center;gap:10px;overflow:hidden;padding:clamp(64px,8vw,120px) 0 clamp(56px,7vw,100px)}
+.stage-logo{width:clamp(220px,24vw,340px);margin:0 auto clamp(36px,4vw,56px);will-change:transform;filter:drop-shadow(0 18px 24px rgba(29,29,27,.18))}
 .mq-row{overflow:hidden;white-space:nowrap}
 .trk{display:inline-flex;width:max-content;animation:mq 50s linear infinite}
 .mq-row.rev .trk{animation-direction:reverse}
+.js-motion .mq-row .trk{animation:none;will-change:transform}
 .mq-row span{font-size:clamp(36px,4.6vw,66px);font-weight:300;letter-spacing:-.02em;padding:0 22px}
 @keyframes mq{to{transform:translateX(-33.333%)}}
-.float-door{position:absolute;left:50%;top:50%;width:min(520px,52vw);transform:translate(-50%,-48%) perspective(1400px) rotateX(14deg) rotate(-3deg);border-radius:10px;box-shadow:0 30px 40px -18px rgba(29,29,27,.45),0 60px 90px -30px rgba(29,29,27,.35)}
 .sand-cta{border-top:1px solid rgba(29,29,27,.15);padding:clamp(40px,5vw,64px) 24px clamp(64px,8vw,120px);text-align:center}
 .sand-cta p{font-size:clamp(22px,2.1vw,28px);font-weight:300;line-height:1.3;max-width:24em;margin:0 auto 30px;text-wrap:balance}
 
 /* photo band with one open white card and frosted cards */
 .sol{position:relative;min-height:clamp(560px,52vw,740px);display:flex;align-items:center;overflow:hidden;padding:64px 0}
-.sol .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.sol .bg{position:absolute;top:-12%;left:0;width:100%;height:124%;object-fit:cover;will-change:transform}
 .sol::before{content:"";position:absolute;inset:0;z-index:1;background:rgba(29,29,27,.12)}
 .sol-in{position:relative;z-index:2;display:flex;align-items:center;gap:20px;width:100%;padding-left:max(24px,calc(var(--w)*.08))}
 .sc{width:268px;height:272px;border-radius:12px;background:rgba(255,253,245,.30);-webkit-backdrop-filter:blur(22px);backdrop-filter:blur(22px);border:1px solid rgba(255,255,255,.35);transition:width .35s ease-out,height .35s ease-out,background-color .35s ease-out}
@@ -108,7 +107,12 @@ p{margin:0}
 .grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}
 .pc{margin:0}
 .pc-img{position:relative;display:block;width:100%;aspect-ratio:1;border:0;padding:0;border-radius:6px;overflow:hidden;background:#F6F3EA;cursor:pointer}
-.pc-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .25s ease-out}
+.pc-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .25s ease-out,transform .6s ease-out}
+.pc-img:hover img{transform:scale(1.04)}
+.js-motion .rv{clip-path:inset(100% 0 0 0);transition:clip-path .9s cubic-bezier(.2,.7,.2,1)}
+.js-motion .rv.on{clip-path:inset(0 0 0 0)}
+.js-motion .up{opacity:0;transform:translateY(28px);transition:opacity .8s ease-out,transform .8s cubic-bezier(.2,.7,.2,1)}
+.js-motion .up.on{opacity:1;transform:none}
 .pc-img .b{opacity:0}
 .pc-img[aria-pressed=true] .b{opacity:1}
 .pc-img[aria-pressed=true] .a{opacity:0}
@@ -178,14 +182,9 @@ p{margin:0}
 
 @media (max-width:1100px){.nav{display:none}.menu{display:inline-flex;align-items:center}.hd .in{gap:20px}}
 @media (max-width:860px){
- .hero{min-height:0}
- .hero::before{background:linear-gradient(180deg,rgba(255,253,245,.94) 0%,rgba(255,253,245,.82) 52%,rgba(255,253,245,.2) 100%)}
- .hero-in{padding-top:28px}
- .tiles{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding-top:120px}
- .glass{aspect-ratio:auto;min-height:84px;font-size:17px;padding:8px;text-align:center}
+  .glass{aspect-ratio:auto;min-height:84px;font-size:17px;padding:8px;text-align:center}
  .stage{height:420px}
- .float-door{width:78vw}
- .sol-in{flex-direction:column;align-items:stretch;padding-left:24px}
+  .sol-in{flex-direction:column;align-items:stretch;padding-left:24px}
  .sc,.sc.open{width:100%;height:auto;min-height:0}
  .sc-h{min-height:64px}
  .sc.open{min-height:0}
@@ -207,33 +206,85 @@ p{margin:0}
 }
 @media (max-width:480px){.ft-grid{grid-template-columns:1fr}.ft-tile{min-height:72px}.grid{gap:10px}}
 @media (prefers-reduced-motion:reduce){.trk{animation:none!important}.sc,.glass,.btn,.pc-img img{transition:none}}
+
+/* ===== hero: cinematic scroll scene (after super-blini-ab263d00.netlify.app) ===== */
+.btn.ghost{border-color:rgba(255,255,255,.85);color:#fff;background:rgba(0,0,0,.12)}.btn.ghost:hover{background:rgba(255,255,255,.12)}
+.hd{position:sticky}
+.hd.over{background:transparent;border-bottom-color:transparent}
+.hd.over .nav a,.hd.over .ph{color:#fff}
+.hd.over .menu{color:#fff;border-color:#fff}
+.hd.over + main .hero{margin-top:-80px}
+.hd{transition:transform .35s ease-out,background-color .3s ease-out}
+.hero{position:relative;background:var(--cream)}
+.hero-pin{position:relative;height:100svh;min-height:620px;overflow:hidden}
+.door{position:absolute;inset:0;z-index:2;overflow:hidden;will-change:transform;box-shadow:0 30px 60px rgba(0,0,0,.35)}
+.door .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:55% 50%;will-change:transform}
+.door-shade{position:absolute;inset:0;background:linear-gradient(0deg,rgba(10,16,30,.82) 0%,rgba(10,16,30,.45) 38%,rgba(10,16,30,.15) 62%,rgba(10,16,30,.35) 100%)}
+.hero-copy{position:absolute;left:0;right:0;bottom:clamp(40px,8vh,90px);z-index:3;color:#fff;will-change:transform,opacity}
+.kicker{font-size:15px;color:#fff;opacity:.85;margin-bottom:14px}
+.hero h1{font-size:clamp(38px,4.6vw,66px);font-weight:200;line-height:1.08;max-width:12em;letter-spacing:-.025em;color:#fff}
+.hero-act{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.cue{margin-top:28px;font-size:13px;opacity:.75;display:flex;align-items:center;gap:10px}
+.cue::before{content:"";width:1px;height:30px;background:#fff;opacity:.7;animation:cue 1.8s ease-in-out infinite}
+@keyframes cue{0%,100%{transform:scaleY(.4);transform-origin:top}50%{transform:scaleY(1)}}
+.reveal{position:absolute;inset:0;z-index:1;display:flex;align-items:center;background:var(--cream)}
+.reveal-in{width:100%;padding-top:90px}
+.reveal h2{font-size:clamp(36px,5vw,73px);line-height:1.08;font-weight:200;letter-spacing:-.025em;margin-bottom:40px}
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,268px));gap:14px}
+.glass{background:rgba(255,253,245,.45)}
+.rail{position:fixed;right:22px;top:50%;transform:translateY(-50%);z-index:40;display:flex;flex-direction:column;align-items:center;gap:10px;font-size:11px;letter-spacing:.05em;color:var(--ink);mix-blend-mode:difference;color:#fff}
+.rail-line{position:relative;width:1px;height:220px;background:rgba(255,255,255,.35)}
+.rail-fill{position:absolute;left:-1px;top:0;width:3px;height:0;background:#fff}
+/* motion on: the hero becomes a tall scroll stage with a pinned frame */
+.js-motion .hero{height:260vh}
+.js-motion .hero-pin{position:sticky;top:0}
+/* motion off or no script: door is a normal hero and the reveal panel sits below it */
+html:not(.js-motion) .hero-pin{height:auto;min-height:0;overflow:visible;display:flex;flex-direction:column}
+html:not(.js-motion) .door{position:relative;height:100svh;min-height:620px}
+html:not(.js-motion) .reveal{position:relative;order:3;padding:80px 0}
+html:not(.js-motion) .hero-copy{top:0;bottom:auto;height:100svh;min-height:620px;display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:60px}
+@media (max-width:860px){
+ .tiles{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+ .glass{aspect-ratio:auto;min-height:110px;font-size:17px;padding:8px;text-align:center}
+ .rail{display:none}
+ .hero h1{font-size:clamp(34px,9vw,44px)}
+ .reveal h2{margin-bottom:26px}
+}
 </style></head><body>
-<header class="hd"><div class="in">
+
+<div class="bar" id="bar"><p><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8.5" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M10 5.5v5.5M10 13.5v.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><span>Our call line is open 24/7. Repair visits are scheduled 8 am to 5 pm, Monday to Friday.</span></p><button id="barx" aria-label="Close this notice"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 2l12 12M14 2 2 14" stroke="currentColor" stroke-width="1.5"/></svg></button></div>
+<header class="hd over"><div class="in">
  <a class="logo" href="https://www.selectgaragedoorservice.com/"><img src="img/logo.png" alt="Select Garage Doors" width="661" height="346"></a>
  <nav class="nav" aria-label="Main"><a href="https://www.selectgaragedoorservice.com/">Home</a><a href="https://www.selectgaragedoorservice.com/residential/">Residential</a><a href="https://www.selectgaragedoorservice.com/commercial/">Commercial</a><a href="https://www.selectgaragedoorservice.com/service-areas/">Service Areas</a><a href="https://www.selectgaragedoorservice.com/about/">About</a><a href="https://www.selectgaragedoorservice.com/contact/">Contact</a></nav>
  <div class="act"><a class="ph" href="tel:7203392442"><svg width="16" height="16" viewBox="0 0 20 20" aria-hidden="true"><path d="M6.6 2.5H4.2A1.7 1.7 0 0 0 2.5 4.3C2.9 11.5 8.5 17.1 15.7 17.5a1.7 1.7 0 0 0 1.8-1.7v-2.4l-3.4-1.4-1.6 1.9a10 10 0 0 1-4.9-4.9l1.9-1.6Z" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></svg>(720) 339-2442</a><a class="btn red" href="https://www.selectgaragedoorservice.com/?spdirect=uu9p8si3no">Schedule a Service</a>
   <button class="menu" aria-expanded="false" aria-controls="mnav">Menu</button></div>
 </div><nav id="mnav" class="mnav" hidden aria-label="Mobile"><a href="https://www.selectgaragedoorservice.com/">Home</a><a href="https://www.selectgaragedoorservice.com/residential/">Residential</a><a href="https://www.selectgaragedoorservice.com/commercial/">Commercial</a><a href="https://www.selectgaragedoorservice.com/service-areas/">Service Areas</a><a href="https://www.selectgaragedoorservice.com/about/">About</a><a href="https://www.selectgaragedoorservice.com/contact/">Contact</a><a href="tel:7203392442">Call (720) 339-2442</a></nav></header>
-<div class="bar" id="bar"><p><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8.5" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M10 5.5v5.5M10 13.5v.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><span>Our call line is open 24/7. Repair visits are scheduled 8 am to 5 pm, Monday to Friday.</span></p><button id="barx" aria-label="Close this notice"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 2l12 12M14 2 2 14" stroke="currentColor" stroke-width="1.5"/></svg></button></div>
 <main>
-<section class="hero">
- <img class="bg" src="img/hero-after.jpg" alt="" width="1000" height="557" fetchpriority="high">
- <div class="in hero-in">
-  <h1>Garage Door Repair in Parker &amp; the Denver Metro, From a Veteran-Owned Company</h1>
-  <div class="hero-act"><a class="btn red big" href="https://www.selectgaragedoorservice.com/?spdirect=uu9p8si3no">Schedule a Service</a><a class="btn line big" href="tel:7203392442">Call (720) 339-2442</a></div>
-  <div class="tiles">
-   <a class="glass" href="https://www.selectgaragedoorservice.com/residential/">Residential</a>
-   <a class="glass" href="https://www.selectgaragedoorservice.com/commercial/">Commercial</a>
-   <a class="glass" href="https://www.selectgaragedoorservice.com/service-areas/">Service Areas</a>
+<section class="hero" id="top">
+ <div class="hero-pin">
+  <div class="reveal"><div class="in reveal-in">
+   <h2>Peace of Mind Every Time!</h2>
+   <div class="tiles">
+    <a class="glass" href="https://www.selectgaragedoorservice.com/residential/"><img src="img/After-1-1-843x557.jpg" alt="" width="843" height="557"><span>Residential</span></a>
+    <a class="glass" href="https://www.selectgaragedoorservice.com/commercial/"><img src="img/After-4.jpg" alt="" width="1000" height="613"><span>Commercial</span></a>
+    <a class="glass" href="https://www.selectgaragedoorservice.com/service-areas/"><img src="img/After-9-1-843x557.jpg" alt="" width="843" height="557"><span>Service Areas</span></a>
+   </div></div></div>
+  <div class="door"><img class="bg" src="img/hero-after.jpg" alt="" width="1000" height="557" fetchpriority="high"><span class="door-shade"></span></div>
+  <div class="in hero-copy">
+   <p class="kicker">Locally &amp; Veteran-Owned</p>
+   <h1>Garage Door Repair in Parker &amp; the Denver Metro, From a Veteran-Owned Company</h1>
+   <div class="hero-act"><a class="btn red big" href="https://www.selectgaragedoorservice.com/?spdirect=uu9p8si3no">Schedule a Service</a><a class="btn ghost big" href="tel:7203392442">Call (720) 339-2442</a></div>
+   <p class="cue" aria-hidden="true">Scroll to open the door</p>
   </div>
  </div>
 </section>
+<nav class="rail" aria-label="Page sections"><span class="rail-n" id="railn">01</span><span class="rail-line"><span class="rail-fill" id="railf"></span></span><span class="rail-n">08</span></nav>
 
 <section class="sand">
  <div class="stage">
-  <div class="mq-row"><div class="trk"><span>Spring Repair</span><span>Opener Repair</span><span>Installation</span><span>Maintenance</span><span>Emergency Service</span><span>Rolling Steel Doors</span><span>Spring Repair</span><span>Opener Repair</span><span>Installation</span><span>Maintenance</span><span>Emergency Service</span><span>Rolling Steel Doors</span><span>Spring Repair</span><span>Opener Repair</span><span>Installation</span><span>Maintenance</span><span>Emergency Service</span><span>Rolling Steel Doors</span></div></div>
-  <div class="mq-row rev"><div class="trk"><span>Veteran-Owned</span><span>BBB A+ Rated</span><span>1,900+ Five-Star Reviews</span><span>Locally &amp; Veteran-Owned</span><span>Since 2019</span><span>Denver Metro</span><span>Veteran-Owned</span><span>BBB A+ Rated</span><span>1,900+ Five-Star Reviews</span><span>Locally &amp; Veteran-Owned</span><span>Since 2019</span><span>Denver Metro</span><span>Veteran-Owned</span><span>BBB A+ Rated</span><span>1,900+ Five-Star Reviews</span><span>Locally &amp; Veteran-Owned</span><span>Since 2019</span><span>Denver Metro</span></div></div>
-  <img class="float-door" src="img/After-5-843x557.jpg" alt="White garage door with four arched designs above the lower panels" width="843" height="557" loading="lazy">
+  <img class="stage-logo" src="img/logo.png" alt="Select Garage Doors" width="661" height="346" loading="lazy">
+  <div class="mq-row" data-dir="-1"><div class="trk"><span>Spring Repair</span><span>Opener Repair</span><span>Installation</span><span>Maintenance</span><span>Emergency Service</span><span>Rolling Steel Doors</span><span>Spring Repair</span><span>Opener Repair</span><span>Installation</span><span>Maintenance</span><span>Emergency Service</span><span>Rolling Steel Doors</span><span>Spring Repair</span><span>Opener Repair</span><span>Installation</span><span>Maintenance</span><span>Emergency Service</span><span>Rolling Steel Doors</span></div></div>
+  <div class="mq-row rev" data-dir="1"><div class="trk"><span>Veteran-Owned</span><span>BBB A+ Rated</span><span>1,900+ Five-Star Reviews</span><span>Locally &amp; Veteran-Owned</span><span>Since 2019</span><span>Denver Metro</span><span>Veteran-Owned</span><span>BBB A+ Rated</span><span>1,900+ Five-Star Reviews</span><span>Locally &amp; Veteran-Owned</span><span>Since 2019</span><span>Denver Metro</span><span>Veteran-Owned</span><span>BBB A+ Rated</span><span>1,900+ Five-Star Reviews</span><span>Locally &amp; Veteran-Owned</span><span>Since 2019</span><span>Denver Metro</span></div></div>
  </div>
  <div class="sand-cta"><p>Ready to Fix or Upgrade Your Garage Door? Book now and schedule your first service.</p><a class="btn dark" href="https://www.selectgaragedoorservice.com/?spdirect=uu9p8si3no">Schedule a Service</a></div>
 </section>
@@ -300,6 +351,7 @@ p{margin:0}
 </div></footer>
 <a class="btn red fab" href="https://www.selectgaragedoorservice.com/?spdirect=uu9p8si3no">Schedule a Service</a>
 <div class="mbar"><a class="btn line" href="tel:7203392442">Call</a><a class="btn red" href="https://www.selectgaragedoorservice.com/?spdirect=uu9p8si3no">Schedule a Service</a></div>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
 <script>{
   const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
   $('#barx').addEventListener('click', () => $('#bar').remove());
@@ -336,6 +388,63 @@ p{margin:0}
   const fab = $('.fab'), hero = $('.hero');
   const fx = () => { fab.style.visibility = hero.getBoundingClientRect().bottom < 0 ? 'visible' : 'hidden'; };
   addEventListener('scroll', fx, { passive: true }); fx();
+}
+// ---- Yucca-style scroll motion (skipped entirely when the visitor asks for reduced motion) ----
+{
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!reduce) {
+    document.documentElement.classList.add('js-motion');
+    const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+    // smooth scrolling like yucca.co.za (Lenis); the page still scrolls normally if the library fails to load
+    let lenis = null;
+    try { if (window.Lenis) { lenis = new Lenis({ lerp: 0.1 }); const raf = t => { lenis.raf(t); requestAnimationFrame(raf); }; requestAnimationFrame(raf); } } catch (err) { lenis = null; }
+    // what reveals: photos wipe up, headings and text rise in
+    $$('.pc-img, .navy-door, .ft-tile').forEach(el => el.classList.add('rv'));
+    $$('.info-top > *, .work-h, .std-h > *, .rows li, .std-cols li, .navy h2, .navy-cols > *, .sand-cta, .faq-in > *').forEach(el => el.classList.add('up'));
+    const io = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) { en.target.classList.add('on'); io.unobserve(en.target); } }), { rootMargin: '0px 0px -8% 0px' });
+    $$('.rv, .up').forEach(el => io.observe(el));
+    // photo band: cards start closed and the first opens when the band comes into view
+    const sol = $('.sol'), cards = $$('.sc');
+    cards.forEach(c => { c.classList.remove('open'); $('.sc-h', c).setAttribute('aria-expanded', 'false'); });
+    const io2 = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) {
+      setTimeout(() => { if (!$('.sc.open')) { cards[0].classList.add('open'); $('.sc-h', cards[0]).setAttribute('aria-expanded', 'true'); } }, 250); io2.disconnect(); } }), { threshold: 0.35 });
+    io2.observe(sol);
+    // header hides while scrolling down, comes back when scrolling up
+    const hd = $('.hd'); let lastY = scrollY;
+    // scroll-linked pieces
+    const hero = $('.hero'), door = $('.door'), copy = $('.hero-copy'), railf = $('#railf'), railn = $('#railn');
+    const secs = $$('main > section');
+    $('.rail .rail-n:last-child').textContent = String(secs.length).padStart(2, '0');
+    const heroBg = $('.door .bg'), solBg = $('.sol .bg'), logo = $('.stage-logo'), stage = $('.stage');
+    const rows = $$('.mq-row').map(r => ({ el: $('.trk', r), dir: +r.dataset.dir, box: r }));
+    const tick = () => {
+      const y = scrollY, vh = innerHeight;
+      if (Math.abs(y - lastY) > 6) { hd.classList.toggle('hide', y > lastY && y > hero.offsetHeight && $('#mnav').hidden); lastY = y; }
+      // hero scene: camera pushes in, headline lifts away, then the garage door rolls up
+      const hr = hero.getBoundingClientRect(), span = hr.height - vh;
+      const p = span > 0 ? Math.min(1, Math.max(0, -hr.top / span)) : 0;
+      const ease = x => x < 0 ? 0 : x > 1 ? 1 : 1 - Math.pow(1 - x, 3);
+      const zoom = ease(p / 0.45), lift = ease((p - 0.42) / 0.5), fade = ease((p - 0.2) / 0.25);
+      heroBg.style.transform = `scale(${1 + zoom * 0.14}) translateY(${zoom * 2}%)`;
+      door.style.transform = `translateY(${-lift * 102}%)`;
+      copy.style.opacity = String(1 - fade); copy.style.transform = `translateY(${-fade * 60}px)`;
+      hd.classList.toggle('over', hr.bottom - vh > 40 && lift < 0.85);
+      // right-hand section rail
+      const doc = document.documentElement.scrollHeight - vh;
+      railf.style.height = (doc > 0 ? (y / doc) * 100 : 0) + '%';
+      let idx = 0; secs.forEach((sec, i) => { if (sec.getBoundingClientRect().top < vh * 0.5) idx = i; });
+      railn.textContent = String(idx + 1).padStart(2, '0');
+      const sr = solBg.parentElement.getBoundingClientRect();
+      if (sr.bottom > 0 && sr.top < vh) solBg.style.transform = `translateY(${(sr.top / vh) * -60}px)`;
+      const st = stage.getBoundingClientRect();
+      if (st.bottom > 0 && st.top < vh) {
+        const p = 1 - (st.top + st.height) / (vh + st.height);          // 0 entering, 1 leaving
+        rows.forEach(r => { r.el.style.transform = `translateX(${r.dir * (p * 520) - 300}px)`; });
+        logo.style.transform = `translateY(${(0.5 - p) * 60}px) rotate(${(0.5 - p) * -6}deg) scale(${0.94 + Math.sin(p * Math.PI) * 0.08})`;
+      }
+    };
+    if (lenis) lenis.on('scroll', tick); addEventListener('scroll', tick, { passive: true }); addEventListener('resize', tick); tick();
+  }
 }
 </script>
 </body></html>
