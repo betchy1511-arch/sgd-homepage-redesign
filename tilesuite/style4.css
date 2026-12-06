@@ -254,3 +254,13 @@ h2{text-wrap:balance;font-weight:400;font-size:clamp(32px,3.2vw,46px);line-heigh
 .anim .rv-im.done{clip-path:none;overflow:visible}
 .anim .rv-im.done img{transition:none}
 @media print{.anim .top,.anim .hero-img,.anim .ch,.anim .ml img,.anim .wi,.anim .rv,.anim .rv-im,.anim .rv-im img,.anim .list li,.anim .proof li,.anim .hero .kicker,.anim .hero-sub,.anim .hero .row{opacity:1!important;transform:none!important;clip-path:none!important}.float,.mbar{display:none}}
+/* 7 Dec (Beth): services list becomes icon cards, each with the client's own icon for that service */
+.list ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;border-top:0}
+.list li a{height:100%;justify-content:flex-start;gap:14px;padding:14px;border:1px solid var(--line);border-radius:12px;background:var(--paper);font-size:clamp(17px,1.35vw,20px);font-weight:500;line-height:1.25}
+.list li a .nm{flex:1;min-width:0}
+.list li a .ico{flex:none;display:grid;place-items:center;width:58px;height:58px;border-radius:10px;background:var(--blue);transition:background .2s}
+.list li a .ico img{width:34px;height:34px;object-fit:contain}
+.list li a:hover{padding-left:14px;border-color:var(--blue);box-shadow:0 8px 20px -12px rgba(17,35,55,.35)}
+.list li a:hover .ico{background:var(--red)}
+@media (max-width:640px){.list ul{grid-template-columns:1fr}.list li a{font-size:18px}}
+.list li a:focus-visible{border-color:var(--blue)}.list li a:focus-visible .ico,.list li a:focus-visible .chip{background:var(--red);border-color:var(--red);color:#fff}

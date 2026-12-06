@@ -412,6 +412,31 @@ html,body{overflow-x:clip}
 .navy-cols .btn{min-height:44px;padding:0 20px;font-size:15px}
 .navy-cols>div{display:flex;flex-direction:column;align-items:flex-start}.navy-cols>div>.btn{margin-top:auto}
 .navy-cols>div{align-items:stretch}.navy-cols>div>.btn{align-self:flex-start}.navy-cols ul{width:100%}@media (max-width:860px){.navy-cols{gap:36px}}
+/* ===== 7 Dec: financing gets its own section (Beth) ===== */
+.navy-cols.one{grid-template-columns:1fr}
+.navy-cols.one ul{columns:2;column-gap:40px}
+.navy-cols.one li{break-inside:avoid}
+.fin{background:var(--pale);padding:clamp(72px,9vw,120px) 0}
+.fin-in{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(28px,5vw,72px);align-items:center}
+.fin-pic img{width:100%;aspect-ratio:4/4.4;object-fit:cover;border-radius:14px}
+.fin h2{font-size:clamp(32px,3.7vw,53px);line-height:1.1;margin-bottom:14px}
+.fin-t>p{color:var(--grey);max-width:38em}
+.fin-t>p.lead{color:var(--ink);font-size:clamp(18px,1.6vw,21px);margin-bottom:10px}
+.fin-p{list-style:none;margin:26px 0 22px;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.fin-p li{background:var(--cream);border:1px solid var(--line);border-radius:12px;padding:18px;display:flex;flex-direction:column;gap:6px}
+.fin-p b{font-size:22px;font-weight:500}
+.fin-k{font-size:13px;font-weight:600;color:var(--red2)}
+.fin-p li span:last-child{font-size:15px;line-height:1.45;color:var(--grey)}
+.fin-l{list-style:none;margin:0 0 18px;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:8px 24px}
+.fin-l li{position:relative;padding-left:22px;font-size:16px}
+.fin-l li::before{content:"";position:absolute;left:0;top:8px;width:8px;height:8px;border-radius:2px;background:var(--red)}
+.fin-soft{font-size:15px}
+.fin .row{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+@media (max-width:900px){.fin-in{grid-template-columns:1fr}.fin-pic img{aspect-ratio:16/10}.fin-p{grid-template-columns:1fr}.navy-cols.one ul{columns:1}}
+@media (max-width:560px){.fin-l{grid-template-columns:1fr}}
+.fin-in{align-items:stretch}
+.fin-pic img{height:100%;aspect-ratio:auto;min-height:420px}
+@media (max-width:900px){.fin-pic img{height:auto;min-height:0;aspect-ratio:16/10}}
 </style></head><body>
 
 <div class="bar" id="bar"><p><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8.5" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M10 5.5v5.5M10 13.5v.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><span>Our call line is open 24/7. Repair visits are scheduled 8 am to 5 pm, Monday to Friday.</span></p><button id="barx" aria-label="Close this notice"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 2l12 12M14 2 2 14" stroke="currentColor" stroke-width="1.5"/></svg></button></div>
@@ -488,13 +513,25 @@ html,body{overflow-x:clip}
   <h2>We’re not trying to be the cheapest. We’re focused on being the best, and our 1,900+ five-star reviews prove it.</h2></div>
   <img class="navy-pic" src="img/After-7-843x557.jpg" alt="" width="843" height="557" loading="lazy"></div>
   
-  <div class="navy-cols">
+  <div class="navy-cols one">
    <div><ul><li>Veteran-Owned &amp; Operated Since 2019</li><li>BBB A+ Rated</li><li>Ask About the Next Available Appointment</li><li>Limited Labor &amp; Installation Warranty</li><li>Fair, Upfront Pricing, No Surprises</li></ul><a class="btn red" href="https://www.selectgaragedoorservice.com/?spdirect=uu9p8si3no">Schedule a Service</a></div>
-   <div><h3>Flexible Payment Options</h3><ul><li>Financing available for qualified customers</li><li>Payments that fit your budget</li><li>Quick and easy approval process</li><li>All major credit cards accepted</li></ul><a class="btn ghost" href="https://www.selectgaragedoorservice.com/financing-options/">Ask About Financing</a></div>
   </div>
  </div>
  <div class="dmq" aria-hidden="true"><span class="trk" aria-hidden="true"><span>What Are You Waiting For? Schedule an Appointment Today.</span><svg class="dg" viewBox="0 0 40 40" aria-hidden="true"><path d="M8 32 32 8M14 8h18v18" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>What Are You Waiting For? Schedule an Appointment Today.</span><svg class="dg" viewBox="0 0 40 40" aria-hidden="true"><path d="M8 32 32 8M14 8h18v18" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>What Are You Waiting For? Schedule an Appointment Today.</span><svg class="dg" viewBox="0 0 40 40" aria-hidden="true"><path d="M8 32 32 8M14 8h18v18" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>What Are You Waiting For? Schedule an Appointment Today.</span><svg class="dg" viewBox="0 0 40 40" aria-hidden="true"><path d="M8 32 32 8M14 8h18v18" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>What Are You Waiting For? Schedule an Appointment Today.</span><svg class="dg" viewBox="0 0 40 40" aria-hidden="true"><path d="M8 32 32 8M14 8h18v18" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>What Are You Waiting For? Schedule an Appointment Today.</span><svg class="dg" viewBox="0 0 40 40" aria-hidden="true"><path d="M8 32 32 8M14 8h18v18" fill="none" stroke="currentColor" stroke-width="2"/></svg></span></div>
 </section>
+
+<section class="fin" aria-labelledby="fin-h"><div class="in fin-in">
+ <div class="fin-pic"><img src="img/After-5-843x557.jpg" alt="" width="843" height="557" loading="lazy"></div>
+ <div class="fin-t">
+  <h2 id="fin-h">Flexible Payment Options</h2>
+  <p class="lead">Big repair or new installation? No problem. We offer financing options to fit your budget.</p>
+  <p>Select Garage Doors partners with GreenSky, GoodLeap, and Turns to offer flexible financing with pre-qualification that does not affect your credit score.</p>
+  <ul class="fin-p"><li><b>GreenSky</b><span class="fin-k">First-look partner</span><span>GreenSky is an industry leader in home improvement financing, trusted by homeowners and contractors across the country.</span></li><li><b>GoodLeap</b><span class="fin-k">First-look partner</span><span>GoodLeap is another industry-leading first-look financing option that specializes in home upgrade financing.</span></li><li><b>Turns</b><span class="fin-k">Second-look option</span><span>Turns is built specifically to serve a wider range of credit profiles, ensuring that more homeowners find a path to approval.</span></li></ul>
+  <ul class="fin-l"><li>Financing available for qualified customers</li><li>Payments that fit your budget</li><li>Quick and easy approval process</li><li>All major credit cards accepted</li></ul>
+  <p class="fin-soft">All three financing partners use a soft credit pull during pre-qualification. A technician walks you through your options on the day of service, or you can get the conversation started by calling us beforehand.</p>
+  <div class="row"><a class="btn red" href="https://www.selectgaragedoorservice.com/financing-options/">Ask About Financing</a><a class="btn line" href="tel:7203392442">Call (720) 339-2442</a></div>
+ </div>
+</div></section>
 
 <section class="svc" id="services-list"><div class="in">
  <div class="svc-h"><h2>Garage Door Services</h2><div class="seg" role="tablist" aria-label="Service type">
