@@ -264,3 +264,40 @@ h2{text-wrap:balance;font-weight:400;font-size:clamp(32px,3.2vw,46px);line-heigh
 .list li a:hover .ico{background:var(--red)}
 @media (max-width:640px){.list ul{grid-template-columns:1fr}.list li a{font-size:18px}}
 .list li a:focus-visible{border-color:var(--blue)}.list li a:focus-visible .ico,.list li a:focus-visible .chip{background:var(--red);border-color:var(--red);color:#fff}
+/* 7 Dec (Beth): door cards in the slider open their own before and after */
+.card .open{display:block;position:relative;width:100%;padding:0;border:0;background:none;cursor:pointer;color:inherit;border-radius:inherit}
+.card .open img{display:block;width:100%}
+.card .go{position:absolute;right:12px;bottom:12px;padding:8px 12px;border-radius:8px;background:var(--red);color:#fff;font-size:14px;font-weight:600;opacity:0;transform:translateY(4px);transition:opacity .2s,transform .2s}
+.card .open:hover .go,.card .open:focus-visible .go{opacity:1;transform:none}
+@media (hover:none){.card .go{opacity:1;transform:none}}
+.viewer{width:min(1100px,calc(100vw - 32px));max-height:calc(100vh - 32px);padding:16px;border:0;border-radius:16px;background:var(--paper);color:var(--ink);box-shadow:0 30px 80px rgba(0,0,0,.4)}
+.viewer::backdrop{background:rgba(17,35,55,.7)}
+.vw-top{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:12px}
+.vw-top p{margin:0;font-size:18px;font-weight:600}
+.vw-x{flex:none;display:grid;place-items:center;width:44px;height:44px;border-radius:8px;border:1.5px solid var(--line);background:#fff;cursor:pointer}
+.vw-x svg{width:16px;height:16px}
+.vw-hint{margin:10px 0 0;font-size:14px;color:var(--soft)}
+.viewer .stage{--pos:50%;position:relative;margin:0;border-radius:12px;overflow:hidden;aspect-ratio:843/557;background:#ddd;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.viewer .stage>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.viewer .st-before{clip-path:inset(0 calc(100% - var(--pos)) 0 0)}
+.viewer .st-handle{position:absolute;z-index:1;top:0;bottom:0;left:var(--pos);width:3px;margin-left:-1.5px;background:#fff;box-shadow:0 0 6px rgba(0,0,0,.35);pointer-events:none}
+.viewer .st-knob{position:absolute;top:50%;left:50%;width:48px;height:48px;margin:-24px 0 0 -24px;border-radius:50%;background:#fff;color:var(--ink);display:grid;place-items:center;box-shadow:0 4px 14px rgba(0,0,0,.3)}
+.viewer .st-knob svg{width:24px;height:24px}
+.viewer .st-range{position:absolute;z-index:1;inset:0;width:100%;height:100%;margin:0;opacity:0;pointer-events:none}
+.viewer .st-range:focus-visible~.st-handle .st-knob{outline:3px solid var(--red);outline-offset:3px}
+.viewer .st-tag{position:absolute;z-index:1;top:14px;padding:6px 12px;border-radius:999px;background:rgba(17,35,55,.75);color:#fff;font-size:14px;font-weight:600;pointer-events:none;transition:opacity .15s}
+.viewer .st-tb{left:14px}.viewer .st-ta{right:14px}
+.viewer .stage.lo .st-tb,.viewer .stage.hi .st-ta{opacity:0}
+@media (max-width:640px){.viewer{padding:12px}.vw-top p{font-size:16px}.viewer .st-knob{width:42px;height:42px;margin:-21px 0 0 -21px}}
+.viewer{position:fixed;inset:0;margin:auto;height:fit-content;overflow:auto}
+/* 7 Dec (Beth): on phones the service cards scroll sideways in one row; desktop keeps the 2-column grid */
+@media (max-width:640px){
+ .list ul{display:flex;grid-template-columns:none;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;padding:2px 20px 14px;margin:0 -20px;scroll-padding-left:20px;scrollbar-width:thin}
+ .list li{flex:0 0 78%;scroll-snap-align:start}
+ .list li a{flex-direction:column;align-items:flex-start;gap:12px;min-height:168px;padding:16px}
+ .list li a .nm{flex:1}
+ .list li a .chip{align-self:flex-end}
+}
+@media (max-width:640px){.services>*,.list,.list [role=tabpanel]{min-width:0;max-width:100%}.list ul{width:auto;max-width:none}}
+.viewer .stage{max-height:calc(100vh - 150px);width:auto;margin-inline:auto}
+@media (max-width:640px){.list li a{min-height:0}.list li a .nm{flex:0 0 auto}.list li a .chip{margin-top:auto}}

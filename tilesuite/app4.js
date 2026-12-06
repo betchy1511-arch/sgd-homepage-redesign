@@ -132,3 +132,34 @@
   addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(drift); } }, { passive: true }); drift();
   } catch (err) { root.classList.remove('anim'); console.error('motion off:', err); }
 })();
+
+// ===== 7 Dec: door cards open a before/after viewer with a drag handle =====
+(() => {
+  const dlg = document.querySelector('.viewer'); if (!dlg) return;
+  const st = dlg.querySelector('.stage'), A = st.querySelector('.st-after'), B = st.querySelector('.st-before'),
+        R = st.querySelector('.st-range'), cap = dlg.querySelector('#vw-cap');
+  let drag = false, pend = null, opener = null;
+  const setPos = p => { p = Math.max(0, Math.min(100, p)); st.style.setProperty('--pos', p + '%'); R.value = Math.round(p);
+    R.setAttribute('aria-valuetext', Math.round(p) + '% before photo showing'); st.classList.toggle('lo', p < 14); st.classList.toggle('hi', p > 86); };
+  const fromX = x => { const r = st.getBoundingClientRect(); setPos((x - r.left) / r.width * 100); };
+  // mouse grabs at once; touch waits for a clear sideways move so an up-down swipe still scrolls
+  const start = ev => { drag = true; pend = null; try { st.setPointerCapture(ev.pointerId); } catch (_) {} fromX(ev.clientX); };
+  st.addEventListener('pointerdown', ev => { if (ev.button > 0) return; R.focus({ preventScroll: true }); if (ev.pointerType === 'mouse') start(ev); else pend = { x: ev.clientX, y: ev.clientY }; });
+  st.addEventListener('pointermove', ev => {
+    if (pend) { const dx = Math.abs(ev.clientX - pend.x), dy = Math.abs(ev.clientY - pend.y); if (dx > 8 && dx > dy) start(ev); else if (dy > 8) pend = null; }
+    if (drag) { fromX(ev.clientX); ev.preventDefault(); }
+  });
+  st.addEventListener('pointerup', ev => { if (pend) fromX(ev.clientX); });   // a plain tap moves the handle there
+  ['pointerup', 'pointercancel', 'lostpointercapture'].forEach(n => st.addEventListener(n, () => { drag = false; pend = null; }));
+  R.addEventListener('input', () => setPos(+R.value));
+  document.querySelectorAll('.card .open').forEach(b => b.addEventListener('click', () => {
+    opener = b; A.src = b.dataset.a; A.alt = 'After: ' + b.dataset.altA; B.src = b.dataset.b; B.alt = 'Before: ' + b.dataset.altB;
+    cap.textContent = b.dataset.cap; R.setAttribute('aria-label', 'Compare before and after: ' + b.dataset.cap); setPos(50);
+    document.documentElement.style.overflow = 'hidden'; dlg.showModal(); R.focus();
+  }));
+  dlg.querySelector('.vw-x').addEventListener('click', () => dlg.close());
+  // only a click outside the white box (on the dark backdrop) closes it
+  dlg.addEventListener('click', ev => { if (ev.target !== dlg) return; const r = dlg.getBoundingClientRect();
+    if (ev.clientX < r.left || ev.clientX > r.right || ev.clientY < r.top || ev.clientY > r.bottom) dlg.close(); });
+  dlg.addEventListener('close', () => { document.documentElement.style.overflow = ''; if (opener) opener.focus(); });
+})();
